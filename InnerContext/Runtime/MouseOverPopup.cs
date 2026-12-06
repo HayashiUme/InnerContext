@@ -1,5 +1,4 @@
-﻿// Extracted from NebulaPluginNova/NebulaManager.cs; GPL-3.0-only.
-using Il2CppInterop.Runtime.Injection;
+﻿using Il2CppInterop.Runtime.Injection;
 using UnityEngine.Rendering;
 using InnerContext.Media;
 using InnerContext.Compat;

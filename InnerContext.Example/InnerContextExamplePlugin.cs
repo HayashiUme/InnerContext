@@ -60,7 +60,7 @@ internal static class ExamplePanel
         // A HudManager parent is not camera-locked in the movable player scene. The game parents
         // camera-fixed minigames and panels to Camera.main.transform, so use the same coordinate space.
         window = MetaScreen.GenerateWindow(new VVector2(8.2f,4.6f),camera.transform,VVector3.Zero,false,true,true,BackgroundSetting.Modern,true);
-        window.SetWidget(BuildPage(0),out _);
+        window.SetWidget(BuildPage(0),new VVector2(.5f,.5f),out _);
     }
 
     public static void Close()
@@ -76,20 +76,21 @@ internal static class ExamplePanel
         for(var i=0;i<tabs.Length;i++)
         {
             var tab=i;
-            tabs[i]=api.RawButton(GUIAlignment.Center,api.GetAttribute(AttributeAsset.MarketplaceTabButton),titles[i],button=>
+            var tabAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardBoldNonFlexible)) { Size=new InnerContext.Compat.Size(1.55f,.5f) };
+            tabs[i]=api.RawButton(GUIAlignment.Center,tabAttribute,titles[i],button=>
             {
-                if(window) window.SetWidget(BuildPage(tab),out _);
+                if(window) window.SetWidget(BuildPage(tab),new VVector2(.5f,.5f),out _);
             });
         }
         var tabRow=api.HorizontalHolder(GUIAlignment.Center,tabs,.62f);
-        var headingAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardBoldLeft))
-        { Size=new InnerContext.Compat.Size(7.2f,.7f) };
-        var bodyAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardLeft))
-        { Size=new InnerContext.Compat.Size(7.2f,.65f), Wrapping=true };
+        var headingAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardBoldLeftNonFlexible))
+        { Size=new InnerContext.Compat.Size(7.2f,.58f) };
+        var bodyAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardLeftNonFlexible))
+        { Size=new InnerContext.Compat.Size(7.2f,.52f), Wrapping=true };
         var activeLabel=new TextAttribute(api.GetAttribute(AttributeParams.StandardBaredBoldNonFlexible));
         return api.VerticalHolder(GUIAlignment.Center,7.4f,
             tabRow,
-            api.VerticalMargin(.42f),
+            api.VerticalMargin(.24f),
             api.RawText(GUIAlignment.Left,activeLabel,$"TAB 0{active+1}  /  04"),
             api.RawText(GUIAlignment.Left,headingAttribute,titles[active]),
             api.RawText(GUIAlignment.Left,bodyAttribute,details[active]),

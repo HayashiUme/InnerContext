@@ -1,5 +1,4 @@
-﻿// Independent lifetime host for the extracted Nebula UI. GPL-3.0-only.
-using BepInEx.Logging;
+﻿using BepInEx.Logging;
 using HarmonyLib;
 using Il2CppInterop.Runtime.Injection;
 using Reactor.Utilities;

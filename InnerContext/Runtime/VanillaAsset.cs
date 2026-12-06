@@ -1,5 +1,4 @@
-﻿// UI prefab/asset extraction adapted from NebulaPluginNova/VanillaAsset.cs. GPL-3.0-only.
-using Twitch;
+﻿using Twitch;
 namespace InnerContext.Runtime;
 public static class VanillaAsset
 {

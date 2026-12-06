@@ -1,5 +1,4 @@
-﻿// Independent host integration for the extracted Nebula UI. GPL-3.0-only.
-namespace InnerContext.Runtime;
+﻿namespace InnerContext.Runtime;
 public static class UIOptions
 {
     /// <summary>Optional localization provider. Defaults to the game's string translation lookup.</summary>

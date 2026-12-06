@@ -1,6 +1,4 @@
-﻿// Derived from Nebula-Public / NebulaPluginNova and NebulaAPI. GPL-3.0-only.
-// InnerContext adaptation: isolated UI runtime; see PORTING.md for provenance and boundaries.
-namespace InnerContext.Media;
+﻿namespace InnerContext.Media;
 
 /// <summary>
 /// 画像メディアを表します。

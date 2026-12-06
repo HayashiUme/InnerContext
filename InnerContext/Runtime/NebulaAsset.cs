@@ -1,5 +1,4 @@
-﻿// UI-only extraction from NebulaPluginNova/NebulaAsset.cs. GPL-3.0-only.
-using Il2CppInterop.Runtime;
+﻿using Il2CppInterop.Runtime;
 using InnerContext.Media;
 namespace InnerContext.Runtime;
 public static class NebulaAsset

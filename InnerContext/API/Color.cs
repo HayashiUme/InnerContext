@@ -1,6 +1,4 @@
-﻿// Derived from Nebula-Public / NebulaPluginNova and NebulaAPI. GPL-3.0-only.
-// InnerContext adaptation: isolated UI runtime; see PORTING.md for provenance and boundaries.
-using InnerContext.Utilities;
+﻿using InnerContext.Utilities;
 
 namespace InnerContext.Compat;
 

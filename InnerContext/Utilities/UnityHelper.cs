@@ -1,4 +1,3 @@
-// Adapted from Nebula-Public/NebulaPluginNova/Utilities/UnityHelper.cs. GPL-3.0-only.
 using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.InteropTypes;
 using UnityEngine.Events;

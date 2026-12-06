@@ -2,7 +2,9 @@ using UnityEngine;
 
 namespace InnerContext.Compat;
 
-/// <summary>Lifetime contract used by HUD UI that should disappear with an owner.</summary>
+/// <summary>
+/// Lifetime contract used by HUD UI that should disappear with an owner.
+/// </summary>
 public interface ILifespan
 {
     bool IsDeadObject { get; }

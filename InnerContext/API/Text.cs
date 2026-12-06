@@ -34,52 +34,52 @@ public enum TextAlignment
 [Flags]
 internal enum AttributeTemplateFlag
 {
-    FontMask        = 0b1111,
-    FontStandard    = 0b0001,
-    FontOblong      = 0b0010,
-    FontBarlow      = 0b0011,
+    FontMask = 0b1111,
+    FontStandard = 0b0001,
+    FontOblong = 0b0010,
+    FontBarlow = 0b0011,
 
-    AlignmentMask   = 0b11 << 4,
-    AlignmentLeft   = 0b01 << 4,
+    AlignmentMask = 0b11 << 4,
+    AlignmentLeft = 0b01 << 4,
     AlignmentCenter = 0b10 << 4,
-    AlignmentRight  = 0b11 << 4,
+    AlignmentRight = 0b11 << 4,
 
-    MaterialMask    = 0b1 << 6,
-    MaterialNormal  = 0b0 << 6,
-    MaterialBared   = 0b1 << 6,
+    MaterialMask = 0b1 << 6,
+    MaterialNormal = 0b0 << 6,
+    MaterialBared = 0b1 << 6,
     
-    StyleMask       = 0b1 << 7,
-    StyleBold       = 0b1 << 7,
+    StyleMask = 0b1 << 7,
+    StyleBold = 0b1 << 7,
 
     OtherSetingMask = 0b1 << 8,
-    IsFlexible      = 0b1 << 8,
+    IsFlexible = 0b1 << 8,
 }
 
 [Flags]
 public enum AttributeParams
 {
-    StandardBared           = AttributeTemplateFlag.FontStandard    | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialBared   | AttributeTemplateFlag.IsFlexible,
-    StandardBaredBold       = AttributeTemplateFlag.FontStandard    | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialBared   | AttributeTemplateFlag.IsFlexible  | AttributeTemplateFlag.StyleBold, 
-    StandardBaredLeft       = AttributeTemplateFlag.FontStandard    | AttributeTemplateFlag.AlignmentLeft   | AttributeTemplateFlag.MaterialBared   | AttributeTemplateFlag.IsFlexible,
-    StandardBaredBoldLeft   = AttributeTemplateFlag.FontStandard    | AttributeTemplateFlag.AlignmentLeft   | AttributeTemplateFlag.MaterialBared   | AttributeTemplateFlag.IsFlexible  | AttributeTemplateFlag.StyleBold,
-    Standard                = AttributeTemplateFlag.FontStandard    | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialNormal  | AttributeTemplateFlag.IsFlexible,
-    StandardBold            = AttributeTemplateFlag.FontStandard    | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialNormal  | AttributeTemplateFlag.IsFlexible  | AttributeTemplateFlag.StyleBold,
-    StandardLeft            = AttributeTemplateFlag.FontStandard    | AttributeTemplateFlag.AlignmentLeft   | AttributeTemplateFlag.MaterialNormal  | AttributeTemplateFlag.IsFlexible,
-    StandardBoldLeft        = AttributeTemplateFlag.FontStandard    | AttributeTemplateFlag.AlignmentLeft   | AttributeTemplateFlag.MaterialNormal  | AttributeTemplateFlag.IsFlexible  | AttributeTemplateFlag.StyleBold, 
+    StandardBared = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialBared | AttributeTemplateFlag.IsFlexible,
+    StandardBaredBold = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialBared | AttributeTemplateFlag.IsFlexible | AttributeTemplateFlag.StyleBold, 
+    StandardBaredLeft = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialBared | AttributeTemplateFlag.IsFlexible,
+    StandardBaredBoldLeft = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialBared | AttributeTemplateFlag.IsFlexible | AttributeTemplateFlag.StyleBold,
+    Standard = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialNormal | AttributeTemplateFlag.IsFlexible,
+    StandardBold = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialNormal | AttributeTemplateFlag.IsFlexible | AttributeTemplateFlag.StyleBold,
+    StandardLeft = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialNormal | AttributeTemplateFlag.IsFlexible,
+    StandardBoldLeft = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialNormal | AttributeTemplateFlag.IsFlexible | AttributeTemplateFlag.StyleBold, 
 
-    StandardBaredNonFlexible            = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter    | AttributeTemplateFlag.MaterialBared,
-    StandardBaredBoldNonFlexible        = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter    | AttributeTemplateFlag.MaterialBared   | AttributeTemplateFlag.StyleBold,
-    StandardBaredLeftNonFlexible        = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft      | AttributeTemplateFlag.MaterialBared,
-    StandardBaredBoldLeftNonFlexible    = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft      | AttributeTemplateFlag.MaterialBared   | AttributeTemplateFlag.StyleBold,
-    StandardNonFlexible                 = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter    | AttributeTemplateFlag.MaterialNormal,
-    StandardBoldNonFlexible             = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter    | AttributeTemplateFlag.MaterialNormal  | AttributeTemplateFlag.StyleBold,
-    StandardLeftNonFlexible             = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft      | AttributeTemplateFlag.MaterialNormal,
-    StandardBoldLeftNonFlexible         = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft      | AttributeTemplateFlag.MaterialNormal  | AttributeTemplateFlag.StyleBold,
+    StandardBaredNonFlexible = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialBared,
+    StandardBaredBoldNonFlexible = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialBared | AttributeTemplateFlag.StyleBold,
+    StandardBaredLeftNonFlexible = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialBared,
+    StandardBaredBoldLeftNonFlexible = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialBared | AttributeTemplateFlag.StyleBold,
+    StandardNonFlexible = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialNormal,
+    StandardBoldNonFlexible = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialNormal | AttributeTemplateFlag.StyleBold,
+    StandardLeftNonFlexible = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialNormal,
+    StandardBoldLeftNonFlexible = AttributeTemplateFlag.FontStandard | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialNormal | AttributeTemplateFlag.StyleBold,
 
-    OblongBared             = AttributeTemplateFlag.FontOblong      | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialBared,
-    OblongBaredLeft         = AttributeTemplateFlag.FontOblong      | AttributeTemplateFlag.AlignmentLeft   | AttributeTemplateFlag.MaterialBared,
-    Oblong                  = AttributeTemplateFlag.FontOblong      | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialNormal,
-    OblongLeft              = AttributeTemplateFlag.FontOblong      | AttributeTemplateFlag.AlignmentLeft   | AttributeTemplateFlag.MaterialNormal
+    OblongBared = AttributeTemplateFlag.FontOblong | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialBared,
+    OblongBaredLeft = AttributeTemplateFlag.FontOblong | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialBared,
+    Oblong = AttributeTemplateFlag.FontOblong | AttributeTemplateFlag.AlignmentCenter | AttributeTemplateFlag.MaterialNormal,
+    OblongLeft = AttributeTemplateFlag.FontOblong | AttributeTemplateFlag.AlignmentLeft | AttributeTemplateFlag.MaterialNormal
 
     
 }
