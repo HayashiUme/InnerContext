@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="InnerContext.Example\InnerContext.Example.csproj" Type="Classic C#" />
+  <Project Path="InnerContext/InnerContext.csproj" />
+</Solution>

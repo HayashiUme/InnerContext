@@ -1,0 +1,10 @@
+﻿global using UnityEngine;
+global using TMPro;
+global using System.Collections;
+global using System.Reflection;
+global using InnerContext.Utilities;
+global using InnerContext.UI;
+global using InnerContext.Runtime;
+global using VVector2 = InnerContext.Compat.Vector2;
+global using VVector3 = InnerContext.Compat.Vector3;
+global using VColor = InnerContext.Compat.Color;
