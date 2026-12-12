@@ -17,11 +17,11 @@ In the lobby, click the example button in the upper-right corner to open the win
 
 ## Referencing from another project
 
-Add a project reference as shown below. The consuming project also needs compile-time references to BepInEx IL2CPP, Reactor, and the game assemblies. See `InnerContext.Example.csproj` for package versions.
+Build the NuGet package with `dotnet pack InnerContext/InnerContext.csproj -c Release -o packages`. Add the resulting `packages` directory as a NuGet source, then add the package reference below. The consuming project also needs compile-time references to BepInEx IL2CPP, Reactor, and the game assemblies. See `InnerContext.Example.csproj` for package versions. Install `InnerContext.dll` in `BepInEx/plugins` at runtime.
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="..\InnerContext\InnerContext.csproj" />
+  <PackageReference Include="InnerContext" Version="1.0.0-dev" />
 </ItemGroup>
 ```
 

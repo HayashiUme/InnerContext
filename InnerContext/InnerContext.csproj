@@ -10,8 +10,11 @@
 
         <VersionPrefix>1.0.0</VersionPrefix>
         <VersionSuffix>dev</VersionSuffix>
-        <Description>Mod generated using AUModding Reactor Template</Description>
-        <!-- <Authors>your name</Authors> -->
+        <PackageId>InnerContext</PackageId>
+        <Description>Reusable Innersloth UI components for Among Us BepInEx IL2CPP plugins.</Description>
+        <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageTags>among-us;bepinex;il2cpp;ui</PackageTags>
     </PropertyGroup>
 
     <ItemGroup>
@@ -24,6 +27,7 @@
 
     <ItemGroup>
         <EmbeddedResource Include="Resources\**\*.png"/>
+        <None Include="..\README.md" Pack="true" PackagePath="\"/>
     </ItemGroup>
 
     <Target Name="Copy" AfterTargets="Build" Condition="'$(AmongUs)' != ''">
