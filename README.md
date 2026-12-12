@@ -41,4 +41,4 @@ public static class MyPanel
 
 `OpenWindow` uses a modern background and the UI camera. `GenerateWindow` retains the interface for specifying the parent, position, background, and mask. Use `StandardBared*` text attributes for unmasked windows, and set `AsMaskedButton = false` when directly creating an unmasked modern button. `UIOptions.BlockPlayerMovement` controls movement while a window is open and defaults to `true`.
 
-The source is based on Nebula-Public. The project is distributed under the GPL-3.0 `LICENSE` in this repository.
+The source is based on [Nebula-Public](https://github.com/Dolly1016/Nebula-Public). The project is distributed under the GPL-3.0 `LICENSE` in this repository.
