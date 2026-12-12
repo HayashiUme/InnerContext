@@ -3,11 +3,17 @@ using InnerContext.Media;
 namespace InnerContext.Runtime;
 public static class NebulaAsset
 {
-    /// <summary>Supplies textures identified by former Nebula asset names.</summary>
+    /// <summary>
+    /// Supplies textures identified by former Nebula asset names.
+    /// </summary>
     public static Func<string, Texture2D?>? TextureProvider { get; set; }
-    /// <summary>Supplies divided map images for the old map widget.</summary>
+    /// <summary>
+    /// Supplies divided map images for the old map widget.
+    /// </summary>
     public static Func<byte, int, Vector2?, int?, Sprite?>? MapSpriteProvider { get; set; }
-    /// <summary>Optional shader for grayed-out background images.</summary>
+    /// <summary>
+    /// Optional shader for grayed-out background images.
+    /// </summary>
     public static Shader? WhiteShader { get; set; }
     public static bool IsReady => true;
     public static void Initialize() { }

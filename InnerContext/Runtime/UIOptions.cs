@@ -2,9 +2,13 @@ namespace InnerContext.Runtime;
 public static class UIOptions
 {
     public static bool BlockPlayerMovement { get; set; } = true;
-    /// <summary>Optional localization provider. Defaults to the game's string translation lookup.</summary>
+    /// <summary>
+    /// Optional localization provider. Defaults to the game's string translation lookup.
+    /// </summary>
     public static Func<string,string>? TranslationProvider { get; set; }
-    /// <summary>Optional TMP sprite atlas supplied by the consuming mod.</summary>
+    /// <summary>
+    /// Optional TMP sprite atlas supplied by the consuming mod.
+    /// </summary>
     public static TMP_SpriteAsset? RoleIconAsset { get; set; }
     public static Func<string>? HighlightedDocumentProvider { get; set; }
 }

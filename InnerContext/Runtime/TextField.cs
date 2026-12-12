@@ -81,6 +81,7 @@ public class TextField : MonoBehaviour
     public Predicate<char>? InputPredicate;
     public Action<string>? UpdateAction;
     public Action<string>? LostFocusAction;
+    
     //Returning true will cause the focus to be lost.
     public Predicate<string>? EnterAction;
 
@@ -239,6 +240,7 @@ public class TextField : MonoBehaviour
     //index containing newline characters
     private float GetCursorX(int index)
     {
+        
         //If the first or previous character and line are different
         if (index <= 0 || (index < myText.textInfo.characterInfo.Count && myText.textInfo.characterInfo[index - 1].lineNumber != myText.textInfo.characterInfo[index].lineNumber))
             return myText.rectTransform.rect.min.x;
@@ -519,6 +521,7 @@ public class TextField : MonoBehaviour
     }
 
     public bool IsValid => validField == this && validField;
+    
     //Time when operation is not possible even after activation
     private float lockedTime = 0f;
     private bool dirtyFlag;

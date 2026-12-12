@@ -47,7 +47,9 @@ public static class VanillaAsset
         PlayerOptionsMenuPrefab=UnityHelper.FindAsset<PlayerCustomizationMenu>("LobbyPlayerCustomizationMenu")!;
         NebulaAsset.Initialize(); return IsReady;
     }
-    /// <summary>Instantiate an active UI text object from the inactive persistent prefab.</summary>
+    /// <summary>
+    /// Instantiate an active UI text object from the inactive persistent prefab.
+    /// </summary>
     public static TextMeshPro InstantiateText(Transform? parent = null)
     {
         if (!IsReady) throw new InvalidOperationException("UI text assets are not ready. Use UIHost.WhenReady.");
