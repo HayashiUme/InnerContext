@@ -1,4 +1,4 @@
-﻿using Color = UnityEngine.Color;
+using Color = UnityEngine.Color;
 using GUI = InnerContext.Media.GUI;
 // Derived from Nebula-Public / NebulaPluginNova and NebulaAPI. GPL-3.0-only.
 // InnerContext adaptation: isolated UI runtime; see PORTING.md for provenance and boundaries.
@@ -38,8 +38,8 @@ public class GUIButton : NoSGUIText
         AsMaskedButton = attribute.Font.FontMaterial != null;
     }
 
-    static private InnerContext.Compat.Color piledModernColor = new(41 * 0.5f, 235 * 0.5f, 198 * 0.5f);
-    static private InnerContext.Compat.Color selectedModernColor = new(16, 16, 16);
+    static private InnerContext.Compat.Color piledModernColor = new(41f * 0.5f / 255f, 235f * 0.5f / 255f, 198f * 0.5f / 255f);
+    static private InnerContext.Compat.Color selectedModernColor = new(16f / 255f, 16f / 255f, 16f / 255f);
 
     internal override GameObject? Instantiate(Size size, out Size actualSize)
     {

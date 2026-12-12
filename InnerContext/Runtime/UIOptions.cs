@@ -1,6 +1,7 @@
-﻿namespace InnerContext.Runtime;
+namespace InnerContext.Runtime;
 public static class UIOptions
 {
+    public static bool BlockPlayerMovement { get; set; } = true;
     /// <summary>Optional localization provider. Defaults to the game's string translation lookup.</summary>
     public static Func<string,string>? TranslationProvider { get; set; }
     /// <summary>Optional TMP sprite atlas supplied by the consuming mod.</summary>

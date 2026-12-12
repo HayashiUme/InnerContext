@@ -1,4 +1,4 @@
-﻿using Twitch;
+using Twitch;
 namespace InnerContext.Runtime;
 public static class VanillaAsset
 {
@@ -20,21 +20,29 @@ public static class VanillaAsset
     public static bool TryInitialize()
     {
         if(IsReady) return true;
-        if(!TwitchManager.Instance || TwitchManager.Instance.transform.childCount==0) return false;
-        var popup=TwitchManager.Instance.transform.GetChild(0);
+        if(!TwitchManager.Instance || !TwitchManager.Instance.TwitchPopup) return false;
+        var popup=TwitchManager.Instance.TwitchPopup.transform;
         if(popup.childCount < 4) return false;
-        var text=popup.GetChild(1).GetComponent<TextMeshPro>();
+        var text=TwitchManager.Instance.TwitchPopup.TextAreaTMP;
         var background=popup.GetChild(3).GetComponent<SpriteRenderer>();
         var button=popup.GetChild(2).GetComponent<SpriteRenderer>();
         var screen=popup.GetChild(0).GetComponent<SpriteRenderer>();
-        if(!text || !background || !button || !screen) return false;
+        if(!text || !background || !button || !screen || !background.sprite || !button.sprite || !screen.sprite) return false;
         var close=UnityHelper.FindAsset<Sprite>("closeButton"); if(!close) return false;
-        PopUpBackSprite=background.sprite.MarkDontUnload(); TextButtonSprite=button.sprite.MarkDontUnload(); FullScreenSprite=screen.sprite.MarkDontUnload(); CloseButtonSprite=close.MarkDontUnload();
+        PopUpBackSprite=background.sprite.MarkDontUnload(); TextButtonSprite=button.sprite.MarkDontUnload(); FullScreenSprite=screen.sprite.MarkDontUnload(); CloseButtonSprite=close!.MarkDontUnload();
         if(!StandardTextPrefab)
         {
-            StandardTextPrefab=UnityEngine.Object.Instantiate(text,(Transform)null!); StandardTextPrefab.name="InnerContext.TextPrefab";
-            if(StandardTextPrefab.spriteAnimator) UnityEngine.Object.Destroy(StandardTextPrefab.spriteAnimator);
-            StandardTextPrefab.gameObject.SetActive(false); StandardTextPrefab.gameObject.MarkDontUnload();
+            var staging = new GameObject("InnerContext.TextTemplate");
+            staging.SetActive(false);
+            StandardTextPrefab = UnityEngine.Object.Instantiate(text, staging.transform);
+            StandardTextPrefab.gameObject.SetActive(false);
+            StandardTextPrefab.text = "";
+            StandardTextPrefab.transform.SetParent(null, false);
+            foreach (var translator in StandardTextPrefab.GetComponents<TextTranslatorTMP>())
+                UnityEngine.Object.DestroyImmediate(translator);
+            if (StandardTextPrefab.spriteAnimator) UnityEngine.Object.DestroyImmediate(StandardTextPrefab.spriteAnimator);
+            StandardTextPrefab.gameObject.MarkDontUnload();
+            UnityEngine.Object.Destroy(staging);
         }
         PlayerOptionsMenuPrefab=UnityHelper.FindAsset<PlayerCustomizationMenu>("LobbyPlayerCustomizationMenu")!;
         NebulaAsset.Initialize(); return IsReady;
@@ -45,6 +53,7 @@ public static class VanillaAsset
         if (!IsReady) throw new InvalidOperationException("UI text assets are not ready. Use UIHost.WhenReady.");
         var text = UnityEngine.Object.Instantiate(StandardTextPrefab, parent);
         text.gameObject.layer = LayerExpansion.GetUILayer();
+        text.text = "";
         text.gameObject.SetActive(true);
         return text;
     }

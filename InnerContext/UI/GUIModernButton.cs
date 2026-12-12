@@ -1,4 +1,4 @@
-﻿using Color = UnityEngine.Color;
+using Color = UnityEngine.Color;
 using GUI = InnerContext.Media.GUI;
 // Derived from Nebula-Public / NebulaPluginNova and NebulaAPI. GPL-3.0-only.
 // InnerContext adaptation: isolated UI runtime; see PORTING.md for provenance and boundaries.
@@ -94,7 +94,7 @@ file class GUIButtonGroupInstance
     }
 }
 
-internal record GUIButtonGroupProperty(bool AllowMultipleChoice)
+public record GUIButtonGroupProperty(bool AllowMultipleChoice)
 {
     static public GUIButtonGroupProperty Default = new(false);
 }
@@ -103,10 +103,10 @@ internal record GUIButtonGroupProperty(bool AllowMultipleChoice)
 /// <summary>
 /// ボタンをグループ化するウィジェットです。
 /// </summary>
-internal class GUIButtonGroup : InnerContext.Media.GUIWidget
+public class GUIButtonGroup : InnerContext.Media.GUIWidget
 {
     private InnerContext.Media.GUIWidget innerWidget;
-    internal GUIButtonGroup(InnerContext.Media.GUIWidget inner)
+    public GUIButtonGroup(InnerContext.Media.GUIWidget inner)
     {
         innerWidget = inner;
     }
@@ -141,7 +141,7 @@ internal class GUIButtonGroup : InnerContext.Media.GUIWidget
 /// <summary>
 /// モダンデザインのボタンです。グループ化できます。
 /// </summary>
-internal class GUIModernButton : NoSGUIText
+public class GUIModernButton : NoSGUIText
 {
     static private MultiImage modernButtonSprite = DividedExpandableSpriteLoader.FromResource("InnerContext.Resources.GUI.Button.png", 150f, 12, 12, 3, 2);
     static private MultiImage modernCheckSprite = DividedSpriteLoader.FromResource("InnerContext.Resources.GUI.Checkmark.png", 150f, 2, 1);
@@ -170,7 +170,7 @@ internal class GUIModernButton : NoSGUIText
     }
 
     static private InnerContext.Compat.Color piledModernColor = new(41 * 0.5f / 255f, 235 * 0.5f / 255f, 198 * 0.5f / 255f);
-    static private InnerContext.Compat.Color selectedModernColor = new(16, 16, 16);
+    static private InnerContext.Compat.Color selectedModernColor = new(16f / 255f, 16f / 255f, 16f / 255f);
 
     internal override GameObject? Instantiate(Size size, out Size actualSize)
     {
@@ -286,5 +286,3 @@ internal class GUIModernButton : NoSGUIText
         return button.gameObject;
     }
 }
-
-

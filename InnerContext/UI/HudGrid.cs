@@ -1,4 +1,4 @@
-﻿using GUI = InnerContext.Media.GUI;
+using GUI = InnerContext.Media.GUI;
 using Il2CppInterop.Runtime.Injection;
 using HarmonyLib;
 using ILifespan = InnerContext.Compat.ILifespan;
@@ -203,19 +203,5 @@ public sealed class HudContent : MonoBehaviour
         targetPosition = ToLocalPos;
         if (dirty) { transform.localPosition=targetPosition; dirty=false; }
         else transform.localPosition += (targetPosition-transform.localPosition)*(Time.deltaTime*5.2f);
-    }
-}
-
-
-
-
-/// <summary>Automatically installs Nebula-style grid placement when the vanilla HUD starts.</summary>
-[HarmonyPatch(typeof(HudManager), nameof(HudManager.Start))]
-internal static class HudGridInitializationPatch
-{
-    private static void Postfix(HudManager __instance)
-    {
-        try { HudGrid.Attach(__instance); }
-        catch (Exception error) { UIHost.LogError(error); }
     }
 }

@@ -7,8 +7,10 @@ using InnerContext.Media;
 using InnerContext.Runtime;
 using InnerContext.Text;
 using InnerContext.UI;
+using InnerContext.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
+using TMPro;
 using GUI = InnerContext.Media.GUI;
 using VVector2 = InnerContext.Compat.Vector2;
 using VVector3 = InnerContext.Compat.Vector3;
@@ -23,7 +25,7 @@ public partial class InnerContextExamplePlugin : BasePlugin
     public static BepInEx.Logging.ManualLogSource PluginLog { get; private set; } = null!;
     private Harmony harmony = null!;
     public override void Load() { PluginLog = Log; harmony = new Harmony(Id); harmony.PatchAll(); }
-    public override bool Unload() { harmony?.UnpatchSelf(); ExamplePanel.Close(); return base.Unload(); }
+    public override bool Unload() { harmony?.UnpatchSelf(); ExampleUpperRightButtons.Close(); ExamplePanel.Close(); return base.Unload(); }
 }
 
 /// <summary>Demonstrates Nebula's new MetaScreen + GUIWidget API using four live tabs.</summary>
@@ -46,21 +48,14 @@ internal static class ExamplePanel
         "This is a minimal consumer plugin referencing InnerContext.dll."
     };
 
+    public static bool IsOpen => window;
+
     public static void OpenOrToggle()
     {
-        InnerContextExamplePlugin.PluginLog.LogInfo("OpenOrToggle called");
-        if(window && window.transform.parent && window.transform.parent.gameObject)
-        {
-            window.transform.parent.gameObject.SetActive(!window.transform.parent.gameObject.activeSelf);
-            return;
-        }
-        if(!UIHost.IsReady) { UIHost.LogError("InnerContext UI assets are not ready yet; retry shortly."); return; }
-        var camera=Camera.main;
-        if(!camera) { UIHost.LogError("Cannot open the example panel because Camera.main is unavailable."); return; }
-        // A HudManager parent is not camera-locked in the movable player scene. The game parents
-        // camera-fixed minigames and panels to Camera.main.transform, so use the same coordinate space.
-        window = MetaScreen.GenerateWindow(new VVector2(8.2f,4.6f),camera.transform,VVector3.Zero,false,true,true,BackgroundSetting.Modern,true);
-        window.SetWidget(BuildPage(0),new VVector2(.5f,.5f),out _);
+        if (window) { Close(); return; }
+        if (!UIHost.IsReady) { UIHost.LogError("InnerContext UI assets are not ready yet; retry shortly."); return; }
+        window = MetaScreen.OpenWindow(new VVector2(8.2f, 4.6f));
+        window.SetWidget(BuildPage(0), new VVector2(.5f, .5f), out _);
     }
 
     public static void Close()
@@ -76,25 +71,79 @@ internal static class ExamplePanel
         for(var i=0;i<tabs.Length;i++)
         {
             var tab=i;
-            var tabAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardBoldNonFlexible)) { Size=new InnerContext.Compat.Size(1.55f,.5f) };
-            tabs[i]=api.RawButton(GUIAlignment.Center,tabAttribute,titles[i],button=>
+            var tabAttribute = new TextAttribute(api.GetAttribute(AttributeParams.StandardBaredBoldNonFlexible))
+            { Size = new InnerContext.Compat.Size(1.55f, .5f) };
+            tabs[i] = new GUIModernButton(GUIAlignment.Center, tabAttribute, new RawTextComponent(titles[i]))
             {
-                if(window) window.SetWidget(BuildPage(tab),new VVector2(.5f,.5f),out _);
-            });
+                AsMaskedButton = false,
+                SelectedDefault = active == tab,
+                OnClick = clickable => { if (window) window.SetWidget(BuildPage(tab), new VVector2(.5f, .5f), out _); }
+            };
         }
         var tabRow=api.HorizontalHolder(GUIAlignment.Center,tabs,.62f);
-        var headingAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardBoldLeftNonFlexible))
+        var headingAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardBaredBoldLeftNonFlexible))
         { Size=new InnerContext.Compat.Size(7.2f,.58f) };
-        var bodyAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardLeftNonFlexible))
+        var bodyAttribute=new TextAttribute(api.GetAttribute(AttributeParams.StandardBaredLeftNonFlexible))
         { Size=new InnerContext.Compat.Size(7.2f,.52f), Wrapping=true };
-        var activeLabel=new TextAttribute(api.GetAttribute(AttributeParams.StandardBaredBoldNonFlexible));
         return api.VerticalHolder(GUIAlignment.Center,7.4f,
-            tabRow,
+            new GUIButtonGroup(tabRow),
             api.VerticalMargin(.24f),
-            api.RawText(GUIAlignment.Left,activeLabel,$"TAB 0{active+1}  /  04"),
             api.RawText(GUIAlignment.Left,headingAttribute,titles[active]),
             api.RawText(GUIAlignment.Left,bodyAttribute,details[active]),
             api.RawText(GUIAlignment.Left,bodyAttribute,secondary[active]));
+    }
+}
+
+/// <summary>Creates a Nebula-style upper-right row for the lobby HUD.</summary>
+internal static class ExampleUpperRightButtons
+{
+    private static UpperRightButtons? row;
+    private static HudManager? owner;
+    private static PassiveButton? friendsButton;
+    private static PassiveButton? mapButton;
+    private static PassiveButton? settingsButton;
+    private static PassiveButton? chatButton;
+
+    public static void Update()
+    {
+        var hud = HudManager.Instance;
+        if (!LobbyBehaviour.Instance || !PlayerControl.LocalPlayer || !hud || !hud.UICamera)
+        {
+            Close();
+            return;
+        }
+
+        if (!row || owner != hud)
+        {
+            Close();
+            row = UpperRightButtons.Create(hud);
+            owner = hud;
+            row.AddButton(100, 0, ExamplePanel.OpenOrToggle, selected: () => ExamplePanel.IsOpen);
+        }
+
+        var friends = hud.GetComponentInChildren<FriendsListButton>();
+        Register(ref friendsButton, friends && friends.Button ? friends.Button.GetComponent<PassiveButton>() : null, 0);
+        Register(ref mapButton, hud.MapButton, 1);
+        Register(ref settingsButton, hud.SettingsButton ? hud.SettingsButton.GetComponent<PassiveButton>() : null, 5);
+        Register(ref chatButton, hud.Chat ? hud.Chat.chatButton : null, 10);
+    }
+
+    private static void Register(ref PassiveButton? registered, PassiveButton? button, int priority)
+    {
+        if (registered || !button || !row) return;
+        row.RegisterExisting(button, priority);
+        registered = button;
+    }
+
+    public static void Close()
+    {
+        if (row) UnityEngine.Object.Destroy(row.gameObject);
+        row = null;
+        owner = null;
+        friendsButton = null;
+        mapButton = null;
+        settingsButton = null;
+        chatButton = null;
     }
 }
 
@@ -105,7 +154,11 @@ internal static class ControllerManagerExamplePatch
     {
         try
         {
-            if ((Input.GetKeyDown(KeyCode.K))) ExamplePanel.OpenOrToggle();
+            ExampleUpperRightButtons.Update();
+            if (!LobbyBehaviour.Instance || !PlayerControl.LocalPlayer) { ExamplePanel.Close(); return; }
+            if (Input.GetKeyDown(KeyCode.K) && !TextField.AnyoneValid &&
+                !(HudManager.Instance && HudManager.Instance.Chat && HudManager.Instance.Chat.IsOpenOrOpening))
+                ExamplePanel.OpenOrToggle();
         }
         catch(Exception error) { InnerContextExamplePlugin.PluginLog.LogError(error); }
     }

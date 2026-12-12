@@ -1,4 +1,4 @@
-﻿using Il2CppInterop.Runtime.Injection;
+using Il2CppInterop.Runtime.Injection;
 using UnityEngine.Rendering;
 using InnerContext.Media;
 using InnerContext.Compat;
@@ -79,6 +79,14 @@ public class MouseOverPopup : MonoBehaviour
         Parameters = new();
     }
 
+    private static Vector3 ScreenToPopupPoint(Vector3 position, int layer)
+    {
+        var camera = UnityHelper.FindCamera(layer);
+        if (!camera) return Vector3.zero;
+        position.z = Mathf.Clamp(200f, camera.nearClipPlane + 1f, camera.farClipPlane - 1f);
+        return camera.ScreenToWorldPoint(position);
+    }
+
     public void SetWidgetOld(PassiveUiElement? related, IMetaWidgetOld? widget)
     {
         myScreen.SetWidget(null);
@@ -94,7 +102,9 @@ public class MouseOverPopup : MonoBehaviour
         gameObject.SetActive(true);
 
         Parameters.RelatedButton = related;
-        transform.SetParent(UnityHelper.FindCamera(LayerExpansion.GetUILayer())!.transform);
+        var camera = UnityHelper.FindCamera(LayerExpansion.GetUILayer());
+        if (!camera) { gameObject.SetActive(false); return; }
+        transform.SetParent(camera.transform, false);
 
         var mousePosition = Input.mousePosition;
         bool isLeft = mousePosition.x < Screen.width / 2f;
@@ -116,14 +126,13 @@ public class MouseOverPopup : MonoBehaviour
 
         VVector3 anchorPoint = new(xRange[isLeft ? 0 : 1], yRange[isLower ? 0 : 1]);
 
-        VVector3 pos = UnityHelper.ScreenToWorldPoint(Input.mousePosition, LayerExpansion.GetUILayer());
-        pos.z = -800f;
+        VVector3 pos = ScreenToPopupPoint(Input.mousePosition, LayerExpansion.GetUILayer());
         transform.position = pos - anchorPoint;
 
         //範囲外にはみ出た表示の是正
         {
-            VVector2 lower = UnityHelper.ScreenToWorldPoint(new(10f, 10f), LayerExpansion.GetUILayer());
-            VVector2 upper = UnityHelper.ScreenToWorldPoint(new(Screen.width - 10f, Screen.height - 10f), LayerExpansion.GetUILayer());
+            VVector2 lower = ScreenToPopupPoint(new(10f, 10f), LayerExpansion.GetUILayer());
+            VVector2 upper = ScreenToPopupPoint(new(Screen.width - 10f, Screen.height - 10f), LayerExpansion.GetUILayer());
             float diff;
 
             VVector3 adjustedPos = transform.GetPositionFast();
@@ -178,7 +187,9 @@ public class MouseOverPopup : MonoBehaviour
         gameObject.SetActive(true);
 
         Parameters.RelatedButton = related;
-        transform.SetParent(UnityHelper.FindCamera(LayerExpansion.GetUILayer())!.transform);
+        var camera = UnityHelper.FindCamera(LayerExpansion.GetUILayer());
+        if (!camera) { gameObject.SetActive(false); return; }
+        transform.SetParent(camera.transform, false);
 
         myScreen.SetWidget(widget, new VVector2(0.5f, 0.5f), out var size);
 
@@ -238,14 +249,13 @@ public class MouseOverPopup : MonoBehaviour
 
         VVector2 anchorPoint = new(Mathn.Lerp(xRange[isLeft ? 0 : 1], 0f, smoothX), Mathn.Lerp(yRange[isLower ? 0 : 1], 0f, smoothY));
 
-        VVector3 pos = UnityHelper.ScreenToWorldPoint(screenPos.AsUnityVector3(), LayerExpansion.GetUILayer());
-        pos.z = -800f;
+        VVector3 pos = ScreenToPopupPoint(screenPos.AsUnityVector3(), LayerExpansion.GetUILayer());
         transform.position = pos - anchorPoint.AsVector3();
 
         //範囲外にはみ出た表示の是正
         {
-            var lower = UnityHelper.ScreenToWorldPoint(new(10f, 10f), LayerExpansion.GetUILayer());
-            var upper = UnityHelper.ScreenToWorldPoint(new(width - 10f, height - 10f), LayerExpansion.GetUILayer());
+            var lower = ScreenToPopupPoint(new(10f, 10f), LayerExpansion.GetUILayer());
+            var upper = ScreenToPopupPoint(new(width - 10f, height - 10f), LayerExpansion.GetUILayer());
             float diff;
 
             VVector3 currentPos = transform.position;

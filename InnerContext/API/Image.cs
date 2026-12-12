@@ -1,11 +1,11 @@
-﻿namespace InnerContext.Media;
+namespace InnerContext.Media;
 
 /// <summary>
 /// 画像メディアを表します。
 /// </summary>
 public interface Image : IManageableAsset
 {
-    internal UnityEngine.Sprite GetSprite();
+    UnityEngine.Sprite GetSprite();
 }
 
 /// <summary>
@@ -13,7 +13,7 @@ public interface Image : IManageableAsset
 /// </summary>
 public interface MultiImage : IManageableAsset
 {
-    internal UnityEngine.Sprite GetSprite(int index);
+    UnityEngine.Sprite GetSprite(int index);
     Image AsLoader(int index);
 }
 

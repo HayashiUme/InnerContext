@@ -1,4 +1,4 @@
-﻿using GUI = InnerContext.Media.GUI;
+using GUI = InnerContext.Media.GUI;
 // Derived from Nebula-Public / NebulaPluginNova and NebulaAPI. GPL-3.0-only.
 // InnerContext adaptation: isolated UI runtime; see PORTING.md for provenance and boundaries.
 using Il2CppInterop.Runtime.Injection;
@@ -1280,6 +1280,17 @@ public class MetaScreen : MonoBehaviour, GUIScreen
         return screen;
     }
 
+    /// <summary>Creates a modern modal window attached to the camera rendering the UI layer.</summary>
+    public static MetaScreen OpenWindow(VVector2 size, bool withBlackScreen = true,
+        bool closeOnClickOutside = false, bool withMask = false, BackgroundSetting background = BackgroundSetting.Modern)
+    {
+        if (!UIHost.IsReady) throw new InvalidOperationException("Wait for UIHost.IsReady before opening a window.");
+        var camera = UnityHelper.FindCamera(LayerExpansion.GetUILayer());
+        if (!camera) throw new InvalidOperationException("No active UI camera is available.");
+        return GenerateWindow(size, camera.transform, new VVector3(0f, 0f, 250f),
+            withBlackScreen, closeOnClickOutside, withMask, background);
+    }
+
     static public MetaScreen GenerateWindow(VVector2 size, Transform? parent, VVector3 localPos, bool withBlackScreen, bool closeOnClickOutside, bool withMask, bool withBackground, bool withCloseButton = true)
         => GenerateWindow(size, parent, localPos, withBlackScreen, closeOnClickOutside, withMask, withBackground ? BackgroundSetting.Old : BackgroundSetting.Off, withCloseButton);
     static public MetaScreen GenerateWindow(VVector2 size, Transform? parent, VVector3 localPos, bool withBlackScreen, bool closeOnClickOutside, bool withMask = false, BackgroundSetting background = BackgroundSetting.Old, bool withCloseButton = true)
@@ -1411,11 +1422,16 @@ public class MetaScreen : MonoBehaviour, GUIScreen
         this.border = border;
     }
 
-    public void SetWidget(InnerContext.Media.GUIWidget widget, out InnerContext.Compat.Size actualSize) => SetWidget(widget, new VVector2(0f, 1f), out actualSize);
+    public void SetWidget(InnerContext.Media.GUIWidget? widget, out InnerContext.Compat.Size actualSize) => SetWidget(widget, new VVector2(0f, 1f), out actualSize);
     public void SetWidget(InnerContext.Media.GUIWidget widget, Image? image, out InnerContext.Compat.Size actualSize) => SetWidget(widget, new VVector2(0f, 1f), image, out actualSize);
-    public void SetWidget(InnerContext.Media.GUIWidget widget, VVector2 anchor, out InnerContext.Compat.Size actualSize)
+    public void SetWidget(InnerContext.Media.GUIWidget? widget, VVector2 anchor, out InnerContext.Compat.Size actualSize)
     {
         ClearWidget();
+        if (widget == null)
+        {
+            actualSize = new InnerContext.Compat.Size(0f, 0f);
+            return;
+        }
 
         var obj = widget.Instantiate(new Anchor(new(anchor.x,anchor.y), new InnerContext.Compat.Vector3(border.x * (anchor.x - 0.5f), border.y * (anchor.y - 0.5f), -0.1f)), new(border), out actualSize);
         if (obj.AsBoolFast())
@@ -1463,7 +1479,7 @@ public class MetaScreen : MonoBehaviour, GUIScreen
         renderer.transform.localScale = new(imageScale, imageScale);
         renderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
         renderer.color = new(brightness, brightness, brightness, alpha);
-        if (grayout) renderer.material.shader = NebulaAsset.WhiteShader;
+        if (grayout && NebulaAsset.WhiteShader) renderer.material.shader = NebulaAsset.WhiteShader;
     }
 }
 

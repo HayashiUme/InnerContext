@@ -1,4 +1,4 @@
-﻿using BepInEx.Logging;
+using BepInEx.Logging;
 using HarmonyLib;
 using Il2CppInterop.Runtime.Injection;
 using Reactor.Utilities;
@@ -28,21 +28,39 @@ public class UIRuntime : MonoBehaviour
     static UIRuntime() => ClassInjector.RegisterTypeInIl2Cpp<UIRuntime>();
     public static UIRuntime Instance { get; private set; } = null!;
     private MouseOverPopup? popup;
+    private MouseOverPopup Popup => popup ? popup! : popup = UnityHelper.CreateObject<MouseOverPopup>("InnerContext.Tooltip", transform, new(0,0,0));
     private readonly List<(GameObject root,PassiveButton? close)> windows=new();
     private sealed record Sticker(GUIWidget Widget,VVector2 Position,Func<bool> Dead,Func<bool> Visible) { public MetaScreen? Screen; }
     private readonly List<Sticker> stickers=new();
-    private bool initializing,failed;
+    private bool initializing;
+    private float nextAttempt;
     public bool HasSomeUI => windows.Any(w=>w.root && w.root.activeInHierarchy);
     public PassiveUiElement? HelpRelatedObject => popup ? popup.RelatedObject : null;
     public void Awake() { Instance=this; }
     public void Update()
     {
-        if(!UIHost.IsReady && !initializing && !failed)
+        if(!UIHost.IsReady && !initializing && Time.unscaledTime >= nextAttempt)
         {
+            nextAttempt = Time.unscaledTime + 1f;
             try { if(VanillaAsset.TryInitialize()) { initializing=true; popup=UnityHelper.CreateObject<MouseOverPopup>("InnerContext.Tooltip",transform,new(0,0,0)); UIHost.AnnounceReady(); Coroutines.Start(LoadMaps()); } }
-            catch(Exception ex) { failed=true; UIHost.LogError(ex); }
+            catch(Exception ex) { UIHost.LogError(ex); }
         }
         windows.RemoveAll(w=>!w.root);
+        var visibleWindows = windows.Where(w => w.root.activeInHierarchy).ToArray();
+        for (int i = 0; i < visibleWindows.Length; i++)
+        {
+            var root = visibleWindows[i].root.transform;
+            var camera = UnityHelper.FindCamera(root.gameObject.layer);
+            if (!camera) continue;
+            float nearest = camera.nearClipPlane + 1f;
+            float farthest = Mathf.Max(nearest, camera.farClipPlane - 1f);
+            float depth = Mathf.Clamp(250f, nearest, farthest);
+            float spacing = Mathf.Min(30f, (depth - nearest) / (visibleWindows.Length + 1));
+            var local = camera.transform.InverseTransformPoint(root.position);
+            local.z = depth - i * spacing;
+            root.position = camera.transform.TransformPoint(local);
+            if (visibleWindows[i].close) visibleWindows[i].close!.gameObject.SetActive(i == visibleWindows.Length - 1);
+        }
         if(Input.GetKeyDown(KeyCode.Escape))
         {
             var top=windows.LastOrDefault(w=>w.root && w.root.activeInHierarchy);
@@ -60,8 +78,8 @@ public class UIRuntime : MonoBehaviour
     private IEnumerator LoadMaps() { yield return VanillaAsset.LoadMaps(); UIHost.MapsReady=true; }
     public void RegisterUI(GameObject root, PassiveButton? close) { if(!windows.Any(w=>w.root==root)) windows.Add((root,close)); }
     public void CloseAllUI() { foreach(var w in windows) if(w.root) UnityEngine.Object.Destroy(w.root); windows.Clear(); HideHelpWidget(); }
-    public void SetHelpWidget(PassiveUiElement? related,GUIWidget? widget,bool followMouseCursor=false) { if(popup) popup.SetWidget(related,widget,followMouseCursor); }
-    public void SetHelpWidget(PassiveUiElement? related,IMetaWidgetOld? widget) { if(popup) popup.SetWidgetOld(related,widget); }
+    public void SetHelpWidget(PassiveUiElement? related,GUIWidget? widget,bool followMouseCursor=false) { Popup.SetWidget(related,widget,followMouseCursor); }
+    public void SetHelpWidget(PassiveUiElement? related,IMetaWidgetOld? widget) { Popup.SetWidgetOld(related,widget); }
     public void HideHelpWidget() { if(popup) popup.SetWidget(null,null); }
     public void HideHelpWidgetIf(PassiveUiElement? related) { if(popup && popup.RelatedObject==related) HideHelpWidget(); }
     public void ShowSticker(GUIWidget widget,float duration,VVector2 position) { float until=Time.time+duration; ShowSticker(widget,position,()=>Time.time>=until,()=>true); }
@@ -70,3 +88,13 @@ public class UIRuntime : MonoBehaviour
 }
 [HarmonyPatch(typeof(MainMenuManager),nameof(MainMenuManager.Start))]
 internal static class MainMenuAssetPatch { private static void Postfix() => UIHost.EnsureStarted(); }
+
+[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CanMove), MethodType.Getter)]
+internal static class ModalMovementPatch
+{
+    private static void Postfix(PlayerControl __instance, ref bool __result)
+    {
+        if (__instance == PlayerControl.LocalPlayer && UIOptions.BlockPlayerMovement && UIRuntime.Instance && UIRuntime.Instance.HasSomeUI)
+            __result = false;
+    }
+}

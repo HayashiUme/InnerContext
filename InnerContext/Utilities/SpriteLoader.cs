@@ -1,4 +1,4 @@
-﻿using Il2CppInterop.Runtime;
+using Il2CppInterop.Runtime;
 // Derived from Nebula-Public / NebulaPluginNova and NebulaAPI. GPL-3.0-only.
 // InnerContext adaptation: isolated UI runtime; see PORTING.md for provenance and boundaries.
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
@@ -31,8 +31,7 @@ public static class GraphicsHelper
         using Stream? stream = assembly.GetManifestResourceStream(path);
         if (stream == null) throw new FileNotFoundException($"Embedded image '{path}' was not found in '{assembly.GetName().Name}'.");
         Texture2D texture = new(2, 2, TextureFormat.ARGB32, false);
-        var byteTexture = new byte[stream.Length];
-        stream.Read(byteTexture, 0, (int)stream.Length);
+        var byteTexture = stream.ReadBytes();
         LoadImage(texture, byteTexture, true);
         return texture;
     }
@@ -43,9 +42,9 @@ public static class GraphicsHelper
         using Stream? stream = assembly.GetManifestResourceStream(path);
         if (stream == null) throw new FileNotFoundException($"Embedded image '{path}' was not found in '{assembly.GetName().Name}'.");
         Texture2D texture = new(2, 2, TextureFormat.ARGB32, false);
-        var byteTexture = new byte[stream.Length];
-        yield return stream.ReadAsync(byteTexture, 0, (int)stream.Length).WaitAsCoroutine();
-        LoadImage(texture, byteTexture, true);
+        using var memory = new MemoryStream();
+        yield return stream.CopyToAsync(memory).WaitAsCoroutine();
+        LoadImage(texture, memory.ToArray(), true);
         onLoad.Invoke(texture);
     }
 

@@ -29,7 +29,12 @@ public static class UnityHelper
         return null;
     }
     public static T MarkDontUnload<T>(this T obj) where T : UnityEngine.Object { if (obj is GameObject || obj is Component) UnityEngine.Object.DontDestroyOnLoad(obj); obj.hideFlags |= HideFlags.DontUnloadUnusedAsset | HideFlags.HideAndDontSave; return obj; }
-    public static Camera? FindCamera(int layer) => Camera.allCameras.FirstOrDefault(c => c && (c.cullingMask & (1 << layer)) != 0) ?? Camera.main;
+    public static Camera? FindCamera(int layer)
+    {
+        if (layer == LayerExpansion.GetUILayer() && HudManager.Instance && HudManager.Instance.UICamera)
+            return HudManager.Instance.UICamera;
+        return Camera.allCameras.FirstOrDefault(c => c && c.enabled && (c.cullingMask & (1 << layer)) != 0);
+    }
     public static Vector3 ScreenToWorldPoint(Vector3 p, int layer) => FindCamera(layer)?.ScreenToWorldPoint(p) ?? p;
     public static Vector3 WorldToScreenPoint(Vector3 p, int layer) => FindCamera(layer)?.WorldToScreenPoint(p) ?? p;
     public static PassiveButton SetUpButton(this GameObject obj, bool withSound = false, SpriteRenderer? buttonRenderer = null, VColor? defaultColor = null, VColor? selectedColor = null) => SetUpButton(obj,withSound,buttonRenderer != null ? new[]{buttonRenderer} : Array.Empty<SpriteRenderer>(),defaultColor,selectedColor);
