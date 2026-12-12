@@ -18,7 +18,7 @@ using static InnerContext.UI.GUIButtonGroupInstance;
 namespace InnerContext.UI;
 
 /// <summary>
-/// 協調的に選択状態を切り替えるSelectable
+/// Selectable that cooperatively toggles selection state
 /// </summary>
 file class GUIHarmoniousSelectable : IGUISelectable
 {
@@ -44,7 +44,7 @@ file class GUIHarmoniousSelectable : IGUISelectable
 }
 
 /// <summary>
-/// 実際にボタンをとりまとめるグループ
+/// The group that actually coordinates the buttons
 /// </summary>
 file class GUIButtonGroupInstance
 {
@@ -101,7 +101,7 @@ public record GUIButtonGroupProperty(bool AllowMultipleChoice)
 
 
 /// <summary>
-/// ボタンをグループ化するウィジェットです。
+/// A widget that groups buttons.
 /// </summary>
 public class GUIButtonGroup : InnerContext.Media.GUIWidget
 {
@@ -139,7 +139,7 @@ public class GUIButtonGroup : InnerContext.Media.GUIWidget
 }
 
 /// <summary>
-/// モダンデザインのボタンです。グループ化できます。
+/// A button with a modern design. Can be grouped.
 /// </summary>
 public class GUIModernButton : NoSGUIText
 {
@@ -157,7 +157,7 @@ public class GUIModernButton : NoSGUIText
     public bool AsMaskedButton { get; init; }
     public float TextMargin { get; init; } = 0.05f;
 
-    public bool SelectedDefault { get; init; } = false; //デフォルトで選択状態の場合はtrue
+    public bool SelectedDefault { get; init; } = false; //true if selected by default
     public bool WithCheckMark { get; init; } = false;
     public bool EmphasizeOnSelected { get; init; } = true;
     public bool BlockSelectingOnClicked { get; init; } = false;
@@ -245,7 +245,7 @@ public class GUIModernButton : NoSGUIText
 
         GUIClickable clickable = new(passiveButton, buttonInstance != null ? new GUIHarmoniousSelectable(buttonInstance, currentInstance!) : null);
 
-        //マウスカーソルを合わせたとき
+        //When the mouse cursor is placed on
         passiveButton.OnMouseOver.AddListener(() =>
         {
             var selected = (buttonInstance?.IsSelected ?? false) && EmphasizeOnSelected;
@@ -259,7 +259,7 @@ public class GUIModernButton : NoSGUIText
             if (Text != null) innerText.text = (selected ? selectedText : Text)!.GetString();
         });
         
-        //テキスト色の変更
+        //Change text color
         if (Text != null && SelectedDefault) innerText.text = selectedText!.GetString();
 
         if (OnClick != null) passiveButton.OnClick.AddListener(() => OnClick(clickable));

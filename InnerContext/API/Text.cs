@@ -87,191 +87,191 @@ public enum AttributeParams
 public enum AttributeAsset
 {
     /// <summary>
-    /// タイトル画面の縦長の文字です。実績確認画面のヘッダーなどで使われています。
+    /// Vertical text on the title screen. It is used in the header of the performance confirmation screen, etc.
     /// </summary>
     OblongHeader,
     
     /// <summary>
-    /// ボタン向けの固定サイズテキスト属性です。
-    /// Preset読み込み画面のReloadボタン、Save As...ボタンと同じ大きさです。
+    /// Fixed size text attribute for buttons.
+    /// It is the same size as the Reload button and Save As... button on the Preset loading screen.
     /// </summary>
     StandardMediumMasked,
 
     /// <summary>
-    /// ボタン向けの固定サイズテキスト属性です。
-    /// Preset読み込み画面の各プリセットのボタンと同じ大きさです。
+    /// Fixed size text attribute for buttons.
+    /// It is the same size as each preset button on the Preset loading screen.
     /// </summary>
     StandardLargeWideMasked,
 
     /// <summary>
-    /// 中揃えの小見出しや注目を浴びるテキスト向けの可変サイズテキスト属性です。
+    /// Variable size text attribute for center-aligned subheadings and attention-grabbing text.
     /// </summary>
     CenteredBold,
 
     /// <summary>
-    /// 中揃えの小見出しやボタン向けの固定サイズテキスト属性です。
+    /// Fixed size text attribute for center-aligned subheadings and buttons.
     /// </summary>
     CenteredBoldFixed,
 
     /// <summary>
-    /// 左揃えの小見出しやボタン向けの固定サイズテキスト属性です。
+    /// Fixed size text attribute for left-aligned subheadings and buttons.
     /// </summary>
     LeftBoldFixed,
 
     /// <summary>
-    /// 主にオーバーレイ向けの見出し用可変サイズテキスト属性です。
+    /// A variable size text attribute for headings, primarily for overlays.
     /// </summary>
     OverlayTitle,
 
     /// <summary>
-    /// 主にオーバーレイ向けの本文用可変サイズテキスト属性です。
+    /// Variable size text attribute for body, primarily for overlays.
     /// </summary>
     OverlayContent,
     OverlayBold,
 
     /// <summary>
-    /// SerializableDocumentのTextStyle"Standard"で提供されているテキスト属性です。
+    /// This is a text attribute provided by TextStyle "Standard" of SerializableDocument.
     /// </summary>
     DocumentStandard,
 
     /// <summary>
-    /// SerializableDocumentのTextStyle"Bold"で提供されているテキスト属性です。
+    /// Text attribute provided by SerializableDocument's TextStyle "Bold".
     /// </summary>
     DocumentBold,
 
     /// <summary>
-    /// SerializableDocumentのTextStyle"Title"で提供されているテキスト属性です。
+    /// This is a text attribute provided by TextStyle"Title" of SerializableDocument.
     /// </summary>
     DocumentTitle,
 
     /// <summary>
-    /// DocumentTitleより小さく、DocumentSubtitle2より大きいテキスト属性です。
+    /// A text attribute that is smaller than DocumentTitle and larger than DocumentSubtitle2.
     /// </summary>
     DocumentSubtitle1,
 
     /// <summary>
-    /// DocumentSubtitle1より小さく、DocumentStandardより大きいテキスト属性です。
+    /// A text attribute that is smaller than DocumentSubtitle1 and larger than DocumentStandard.
     /// </summary>
     DocumentSubtitle2,
 
     /// <summary>
-    /// VC Settingsのデバイス設定で使用している横長のボタンです。
+    /// This is a horizontal button used in the device settings of VC Settings.
     /// </summary>
     DeviceButton,
 
     /// <summary>
-    /// オプションの名称の表示で使用している固定長テキスト属性です。
+    /// This is a fixed length text attribute used to display the option name.
     /// </summary>
     OptionsTitle,
 
     /// <summary>
-    /// オプションの名称の表示で使用している固定長テキスト属性です。
+    /// This is a fixed length text attribute used to display the option name.
     /// </summary>
     OptionsTitleHalf,
 
     /// <summary>
-    /// オプションの名称の表示で使用している固定長テキスト属性です。
+    /// This is a fixed length text attribute used to display the option name.
     /// </summary>
     OptionsTitleShortest,
 
     /// <summary>
-    /// オプションの値の表示で使用している固定長テキスト属性です。
+    /// Fixed length text attribute used to display option values.
     /// </summary>
     OptionsValue,
 
     /// <summary>
-    /// オプションの値の表示で使用している固定長テキスト属性です。
+    /// Fixed length text attribute used to display option values.
     /// </summary>
     OptionsValueShorter,
 
     /// <summary>
-    /// オプション値の変更ボタンで使用している固定長テキスト属性です。
+    /// This is a fixed length text attribute used in the option value change button.
     /// </summary>
     OptionsButton,
 
     /// <summary>
-    /// 真偽値オプションで使用されている固定長テキスト属性です。
+    /// Fixed length text attribute used with boolean options.
     /// </summary>
     OptionsButtonMedium,
 
     /// <summary>
-    /// クールダウンオプションで設定方法を変更するボタンで使用されている固定長テキスト属性です。
+    /// Fixed length text attribute used in buttons that change how they are set in the cooldown option.
     /// </summary>
     OptionsButtonLonger,
 
     /// <summary>
-    /// オプション値やオプション名と同じフォントの可変テキスト属性です。
+    /// A variable text attribute in the same font as the option value or option name.
     /// </summary>
     OptionsFlexible,
 
     /// <summary>
-    /// グループ化されたオプションのタイトルで使用される可変長テキスト属性です。
+    /// A variable length text attribute used in the title of grouped options.
     /// </summary>
     OptionsGroupTitle,
 
     /// <summary>
-    /// 文字列オプションの選択画面のオプション説明で使用される固定長テキスト属性です。
+    /// String A fixed-length text attribute used in option descriptions on option selection screens.
     /// </summary>
     OptionsDetailInSelectionWindow,
 
     /// <summary>
-    /// マーケットプレイスのタイトルで使われている固定長テキスト属性です。
+    /// Fixed length text attribute used in marketplace titles.
     /// </summary>
     MarketplaceTitle,
 
     /// <summary>
-    /// マーケットプレイスの作者名で使われている固定長テキスト属性です。
+    /// Fixed length text attribute used in marketplace author names.
     /// </summary>
     MarketplaceDeveloper,
 
     /// <summary>
-    /// マーケットプレイスの見出しで使われている固定長テキスト属性です。
+    /// Fixed length text attribute used in marketplace headings.
     /// </summary>
     MarketplaceBlurb,
 
     /// <summary>
-    /// マーケットプレイスで四角いボタンに使われているテキスト属性です。
+    /// Text attribute used for square buttons in the marketplace.
     /// </summary>
     MarketplacePublishButton,
 
     /// <summary>
-    /// マーケットプレイスでアドオンとコスチュームの切り替えボタンに使われているテキスト属性です。
+    /// Text attribute used for add-on and costume toggle buttons in the marketplace.
     /// </summary>
     MarketplaceCategoryButton,
 
     /// <summary>
-    /// マーケットプレイスでタブボタンに使用されているテキスト属性です。
+    /// Text attributes used for tab buttons in the marketplace.
     /// </summary>
     MarketplaceTabButton,
 
     /// <summary>
-    /// マーケットプレイスでタブボタンに使用されているテキスト属性の非マスク版です。
+    /// This is an unmasked version of the text attribute used for tab buttons in the Marketplace.
     /// </summary>
     MarketplaceTabNonMaskedButton,
 
     /// <summary>
-    /// 会議中に表示される称号で使用されているテキスト属性です。
+    /// Text attributes used in titles displayed during meetings.
     /// </summary>
     MeetingTitle,
 
     /// <summary>
-    /// ロビーでのバージョン表示で使用されているテキスト属性です。
+    /// Text attribute used in version display in lobby.
     /// </summary>
     VersionShower,
 
     /// <summary>
-    /// フリープレイの役職選択ボタンで使用されているテキスト属性です。
+    /// This is the text attribute used in the role selection button in free play.
     /// </summary>
     MetaRoleButton,
 
     /// <summary>
-    /// 配役タブの人数設定で使用している横長の小さなテキスト属性です。
+    /// This is a small horizontal text attribute used in the number of people settings on the Casting tab.
     /// </summary>
     SmallWideButton,
     SmallWideButtonMasked,
 
     /// <summary>
-    /// 配役タブの人数設定で使用している小さな矢印のためのテキスト属性です。
+    /// This is a text attribute for the small arrow used to set the number of people in the cast tab.
     /// </summary>
     SmallArrowButton,
     SmallArrowButtonMasked,

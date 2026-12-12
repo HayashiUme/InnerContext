@@ -10,71 +10,71 @@ using InnerContext.Text;
 namespace InnerContext.Media;
 
 /// <summary>
-/// スクリーン上に表示されるオブジェクトの配置位置を指定します。
+/// Specifies the placement position of objects displayed on the screen.
 /// </summary>
 [Flags]
 public enum GUIAlignment
 {
     /// <summary>
-    /// 中央に配置します。
+    /// Place it in the center.
     /// </summary>
     Center  = 0b0000,
     /// <summary>
-    /// 左側に寄せて配置します。
+    /// Place it on the left side.
     /// </summary>
     Left    = 0b0001,
     /// <summary>
-    /// 右側に寄せて配置します。
+    /// Place it on the right side.
     /// </summary>
     Right   = 0b0010,
     /// <summary>
-    /// 下方に寄せて配置します。
+    /// Place it towards the bottom.
     /// </summary>
     Bottom  = 0b0100,
     /// <summary>
-    /// 上方に寄せて配置します。
+    /// Place it towards the top.
     /// </summary>
     Top     = 0b1000,
 
     /// <summary>
-    /// 上方左側に寄せて配置します。
+    /// Place it at the top and to the left.
     /// </summary>
     TopLeft     = Left | Top,
     /// <summary>
-    /// 上方右側に寄せて配置します。
+    /// Place it on the top right side.
     /// </summary>
     TopRight    = Right | Top,
     /// <summary>
-    /// 下方左側に寄せて配置します。
+    /// Place it at the bottom left side.
     /// </summary>
     BottomLeft  = Left | Bottom,
     /// <summary>
-    /// 下方右側に寄せて配置します。
+    /// Place it at the bottom right side.
     /// </summary>
     BottomRight = Right | Bottom,
 }
 
 /// <summary>
-/// 画面の基準点を表します。
-/// 生成されたスクリーン上の点と空間上の点は同じ位置にくるように重ね合わせられます。
+/// Represents the reference point on the screen.
+/// The generated points on the screen and the points in space are superimposed so that they are in the same position.
 /// </summary>
-/// <param name="pivot">重ね合わせるスクリーン上の点</param>
-/// <param name="anchoredPosition">重ね合わせられる空間上の点</param>
+/// <param name="pivot">points on the screen to overlap</param>
+/// <param name="anchoredPosition">Points in space that can be superimposed</param>
 public record Anchor(InnerContext.Compat.Vector2 pivot, InnerContext.Compat.Vector3 anchoredPosition)
 {
     public static Anchor At(Compat.Vector2 pivot) => new(pivot,new(0f,0f,0f));
 }
 
 /// <summary>
-/// GUIの画面を表します。
+/// Represents the GUI screen.
 /// </summary>
 public interface GUIScreen
 {
     /// <summary>
-    /// スクリーン上の表示を更新します。
+    /// Updates the display on the screen.
     /// </summary>
-    /// <param name="Widget">表示するウィジェット定義</param>
-    /// <param name="actualSize">生成された画面の大きさ</param>
+    /// <param name="Widget">Widget definition to display</param>
+    /// <param name="actualSize">Generated screen size</param>
     void SetWidget(GUIWidget? Widget, out Size actualSize);
 }
 
@@ -82,7 +82,7 @@ public delegate GUIWidget GUIWidgetSupplier();
 public delegate void GUIClickableAction(GUIClickable clickable);
 
 /// <summary>
-/// GUI上に表示できるオブジェクトの定義を表します。
+/// Represents the definition of objects that can be displayed on the GUI.
 /// </summary>
 public abstract class GUIWidget
 {
@@ -93,20 +93,20 @@ public abstract class GUIWidget
     internal abstract GameObject? Instantiate(Anchor anchor, Size size, out Size actualSize);
 
     /// <summary>
-    /// 大きさの考慮を先送りにさせるウィジェットで使用します。
-    /// 同じ位置に複数のウィジェットを配置できます。
+    /// Used with widgets that postpone consideration of size.
+    /// You can place multiple widgets in the same position.
     /// </summary>
     public virtual bool PostponesConsideringSize { get; set; } = false;
 
     /// <summary>
-    /// GUIWidgetをSupplierの形式に変換します。
+    /// Convert GUIWidget to Supplier format.
     /// </summary>
     /// <param name="widget"></param>
     public static implicit operator GUIWidgetSupplier(GUIWidget? widget) => () => widget ?? InnerContext.Media.GUI.API.EmptyWidget;
 }
 
 /// <summary>
-/// GUI上のクリック可能なオブジェクトを表します。
+/// Represents a clickable object on a GUI.
 /// </summary>
 public class GUIClickable
 {
@@ -128,7 +128,7 @@ public interface IGUISelectable
 }
 
 /// <summary>
-/// 更新可能なテキスト
+/// Updatable text
 /// </summary>
 public interface GUIUpdatableText
 {
@@ -137,108 +137,108 @@ public interface GUIUpdatableText
 }
 
 /// <summary>
-/// GUI上に表示する各種オブジェクトの定義や関連するオブジェクトを生成できます。
+/// You can generate definitions of various objects displayed on the GUI and related objects.
 /// </summary>
 public interface GUI
 {
     public static GUI API => InnerContext.UI.NebulaGUIWidgetEngine.API;
     public static InnerContext.UI.NebulaGUIWidgetEngine Instance => InnerContext.UI.NebulaGUIWidgetEngine.Instance;
     /// <summary>
-    /// 何も表示しないウィジェットです。
+    /// This is a widget that does not display anything.
     /// </summary>
     GUIWidget EmptyWidget { get; }
 
     /// <summary>
-    /// 生文字列のウィジェットです。
-    /// Textメソッドの呼び出しを簡素化した冗長なメソッドです。
+    /// This is a raw string widget.
+    /// This is a redundant method that simplifies calling the Text method.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="attribute">テキストの属性</param>
-    /// <param name="rawText">表示する文字列</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="attribute">text attributes</param>
+    /// <param name="rawText">String to display</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget RawText(GUIAlignment alignment, TextAttribute attribute, string rawText);
 
     /// <summary>
-    /// 翻訳キーに対応する文字列のウィジェットです。
-    /// Textメソッドの呼び出しを簡素化した冗長なメソッドです。
+    /// This is a string widget that corresponds to the translation key.
+    /// This is a redundant method that simplifies calling the Text method.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="attribute">テキストの属性</param>
-    /// <param name="translationKey">翻訳キー</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="attribute">text attributes</param>
+    /// <param name="translationKey">translation key</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget LocalizedText(GUIAlignment alignment, TextAttribute attribute, string translationKey);
 
     /// <summary>
-    /// 文字列のウィジェットです。
+    /// This is a string widget.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="attribute">テキストの属性</param>
-    /// <param name="text">テキストを表すコンポーネント</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="attribute">text attributes</param>
+    /// <param name="text">A component that represents text</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget Text(GUIAlignment alignment, TextAttribute attribute, TextComponent text);
 
     /// <summary>
-    /// 変更可能なテキストのウィジェットです。
+    /// A widget with changeable text.
     /// </summary>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <returns>Generated widget definition</returns>
     //GUIWidget Text(GUIAlignment alignment, TextAttribute attribute, TextComponent defaultText,out Artifact<GUIUpdatableText> artifact);
 
     GUIWidget RealtimeText(GUIAlignment alignment, TextAttribute attribute, Func<string> textSupplier, int length);
 
     /// <summary>
-    /// 翻訳テキストを表示するボタンです。
-    /// Buttonメソッドの呼び出しを簡素化した冗長なメソッドです。
+    /// This button displays translated text.
+    /// This is a redundant method that simplifies calling the Button method.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="attribute">テキストの属性</param>
-    /// <param name="translationKey">翻訳キー</param>
-    /// <param name="onClick">クリックされた際に実行するアクション</param>
-    /// <param name="onMouseOver">カーソルが触れた際に実行するアクション</param>
-    /// <param name="onMouseOut">カーソルが離れた際に実行するアクション</param>
-    /// <param name="onRightClick">右クリックされた際に実行するアクション</param>
-    /// <param name="color">ボタンの色</param>
-    /// <param name="selectedColor">カーソルが重なっている時のボタンの色</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="attribute">text attributes</param>
+    /// <param name="translationKey">translation key</param>
+    /// <param name="onClick">Action to perform when clicked</param>
+    /// <param name="onMouseOver">Action to perform when cursor touches</param>
+    /// <param name="onMouseOut">Action to perform when cursor leaves</param>
+    /// <param name="onRightClick">Action to perform when right-clicked</param>
+    /// <param name="color">button color</param>
+    /// <param name="selectedColor">Button color when the cursor is over it</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget LocalizedButton(GUIAlignment alignment, TextAttribute attribute, string translationKey, GUIClickableAction onClick, GUIClickableAction? onMouseOver = null, GUIClickableAction? onMouseOut = null, GUIClickableAction? onRightClick = null, Color? color = null, Color? selectedColor = null, float? margin = null)
         => Button(alignment, attribute, LocalizedTextComponent(translationKey), onClick, onMouseOver, onMouseOut, onRightClick, color, selectedColor, margin);
 
     /// <summary>
-    /// 生文字列を表示するボタンです。
-    /// Buttonメソッドの呼び出しを簡素化した冗長なメソッドです。
+    /// This button displays the raw string.
+    /// This is a redundant method that simplifies calling the Button method.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="attribute">テキストの属性</param>
-    /// <param name="rawText">表示するテキスト</param>
-    /// <param name="onClick">クリックされた際に実行するアクション</param>
-    /// <param name="onMouseOver">カーソルが触れた際に実行するアクション</param>
-    /// <param name="onMouseOut">カーソルが離れた際に実行するアクション</param>
-    /// <param name="onRightClick">右クリックされた際に実行するアクション</param>
-    /// <param name="color">ボタンの色</param>
-    /// <param name="selectedColor">カーソルが重なっている時のボタンの色</param>
-    /// <param name="margin">余白の幅 デフォルトは0.26</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="attribute">text attributes</param>
+    /// <param name="rawText">text to display</param>
+    /// <param name="onClick">Action to perform when clicked</param>
+    /// <param name="onMouseOver">Action to perform when cursor touches</param>
+    /// <param name="onMouseOut">Action to perform when cursor leaves</param>
+    /// <param name="onRightClick">Action to perform when right-clicked</param>
+    /// <param name="color">button color</param>
+    /// <param name="selectedColor">Button color when the cursor is over it</param>
+    /// <param name="margin">Margin width default is 0.26</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget RawButton(GUIAlignment alignment, TextAttribute attribute, string rawText, GUIClickableAction onClick, GUIClickableAction? onMouseOver = null, GUIClickableAction? onMouseOut = null, GUIClickableAction? onRightClick = null, Color? color = null, Color? selectedColor = null, float? margin = null)
         => Button(alignment, attribute, RawTextComponent(rawText), onClick, onMouseOver, onMouseOut, onRightClick, color, selectedColor, margin);
 
     /// <summary>
-    /// テキストを表示するボタンです。
+    /// A button that displays text.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="attribute">テキストの属性</param>
-    /// <param name="text">テキストを表すコンポーネント</param>
-    /// <param name="onClick">クリックされた際に実行するアクション</param>
-    /// <param name="onMouseOver">カーソルが触れた際に実行するアクション</param>
-    /// <param name="onMouseOut">カーソルが離れた際に実行するアクション</param>
-    /// <param name="onRightClick">右クリックされた際に実行するアクション</param>
-    /// <param name="color">ボタンの色</param>
-    /// <param name="selectedColor">カーソルが重なっている時のボタンの色</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="attribute">text attributes</param>
+    /// <param name="text">A component that represents text</param>
+    /// <param name="onClick">Action to perform when clicked</param>
+    /// <param name="onMouseOver">Action to perform when cursor touches</param>
+    /// <param name="onMouseOut">Action to perform when cursor leaves</param>
+    /// <param name="onRightClick">Action to perform when right-clicked</param>
+    /// <param name="color">button color</param>
+    /// <param name="selectedColor">Button color when the cursor is over it</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget Button(GUIAlignment alignment, TextAttribute attribute, TextComponent text, GUIClickableAction onClick, GUIClickableAction? onMouseOver = null, GUIClickableAction? onMouseOut = null, GUIClickableAction? onRightClick = null, Color? color = null, Color? selectedColor = null, float? margin = null);
 
     GUIWidget ModernButton(GUIAlignment alignment, TextAttribute attribute, TextComponent text, GUIClickableAction onClick, GUIClickableAction? onMouseOver = null, GUIClickableAction? onMouseOut = null, GUIClickableAction? onRightClick = null, Color? color = null, Color? selectedColor = null, float? margin = null, bool withCheckMark = false, bool selectedDefault = false);
 
     /// <summary>
-    /// 値の増減に使うことができるボタンです。
+    /// These buttons can be used to increase or decrease values.
     /// </summary>
     /// <param name="alignment"></param>
     /// <param name="onClick"></param>
@@ -246,84 +246,84 @@ public interface GUI
     GUIWidget SpinButton(GUIAlignment alignment, Action<bool> onClick);
 
     /// <summary>
-    /// 画像を表示するウィジェットです。
+    /// A widget that displays images.
     /// </summary>
-    /// <param name="alignment">画像の表示位置</param>
-    /// <param name="image">画像</param>
-    /// <param name="size">表示する大きさ</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Image display position</param>
+    /// <param name="image">image</param>
+    /// <param name="size">display size</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget Image(GUIAlignment alignment, Image image, FuzzySize size, GUIClickableAction? onClick = null, GUIWidgetSupplier? overlay = null, bool isMasked = true);
 
     /// <summary>
-    /// 役職アイコンを表示するウィジェットです。
+    /// A widget that displays job title icons.
     /// </summary>
-    /// <param name="alignment">画像の表示位置</param>
-    /// <param name="image">画像</param>
-    /// <param name="size">表示する大きさ</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Image display position</param>
+    /// <param name="image">image</param>
+    /// <param name="size">display size</param>
+    /// <returns>Generated widget definition</returns>
 
     /// <summary>
-    /// スクロールビューです。
+    /// It's a scroll view.
     /// </summary>
-    /// <param name="alignment">ビューの配置位置</param>
-    /// <param name="size">ビューの大きさ</param>
-    /// <param name="scrollerTag">スクローラー位置を再現するためのタグ</param>
-    /// <param name="inner">ビュー内で表示するウィジェット</param>
-    /// <param name="artifact">ビュー内に生成されるスクリーンへのアクセサ</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">View placement position</param>
+    /// <param name="size">view size</param>
+    /// <param name="scrollerTag">Tag to reproduce scroller position</param>
+    /// <param name="inner">Widgets to display within the view</param>
+    /// <param name="artifact">Accessor to the screen generated within the view</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget ScrollView(GUIAlignment alignment, Size size, string? scrollerTag, GUIWidget? inner, out Artifact<GUIScreen> artifact);
 
     /// <summary>
-    /// スクローラのないビューです。動的に表示内容を変更することができる、事前に占有された領域を表します。
-    /// 内部のウィジェット定義はいつでも書き換えることができます。
+    /// A view without a scroller. Represents a pre-occupied area whose display content can be dynamically changed.
+    /// Internal widget definitions can be rewritten at any time.
     /// </summary>
-    /// <param name="alignment">ビューの配置位置</param>
-    /// <param name="size">ビューの大きさ</param>
-    /// <param name="inner">ビュー内で表示するデフォルトのウィジェット</param>
-    /// <param name="artifact">ビュー内に生成されるスクリーンへのアクセサ</param>
+    /// <param name="alignment">View placement position</param>
+    /// <param name="size">view size</param>
+    /// <param name="inner">Default widget to display in view</param>
+    /// <param name="artifact">Accessor to the screen generated within the view</param>
     /// <returns></returns>
     //GUIWidget FixedView(GUIAlignment alignment, Size size, GUIWidget? inner, out Artifact<GUIScreen> artifact);
 
     /// <summary>
-    /// 縦方向にウィジェットを並べます。
+    /// Arrange widgets vertically.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="innerReference">並べるウィジェット　GUIScreen.SetWidgetの呼び出し時に評価されます</param>
-    /// <param name="fixedWidth">ウィジェットの固定幅 nullの場合はフレキシブルに幅を設定します</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="innerReference">Sorting widgets Evaluated when GUIScreen.SetWidget is called</param>
+    /// <param name="fixedWidth">Widget fixed width If null, set width flexibly</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget VerticalHolder(GUIAlignment alignment, IEnumerable<GUIWidget?> innerReference, float? fixedWidth = null);
 
     /// <summary>
-    /// 横方向にウィジェットを並べます。
+    /// Arrange widgets horizontally.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="innerReference">並べるウィジェット　GUIScreen.SetWidgetの呼び出し時に評価されます</param>
-    /// <param name="fixedHeight">ウィジェットの固定長 nullの場合はフレキシブルに高さを設定します</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="innerReference">Sorting widgets Evaluated when GUIScreen.SetWidget is called</param>
+    /// <param name="fixedHeight">Widget fixed length If null, set height flexibly</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget HorizontalHolder(GUIAlignment alignment, IEnumerable<GUIWidget?> innerReference, float? fixedHeight = null);
 
     /// <summary>
-    /// 縦方向にウィジェットを並べます。
-    /// 呼び出しを簡素化するためのオーバーロードです。
+    /// Arrange widgets vertically.
+    /// Overload to simplify calls.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="fixedWidth">ウィジェットの固定幅 nullの場合はフレキシブルに幅を設定します</param>
-    /// <param name="inner">並べるウィジェット</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="fixedWidth">Widget fixed width If null, set width flexibly</param>
+    /// <param name="inner">widget to arrange</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget VerticalHolder(GUIAlignment alignment, float fixedWidth, params GUIWidget?[] inner) => VerticalHolder(alignment, inner, fixedWidth);
 
     /// <summary>
-    /// 横方向にウィジェットを並べます。
-    /// 呼び出しを簡素化するためのオーバーロードです。
+    /// Arrange widgets horizontally.
+    /// Overload to simplify calls.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="fixedHeight">ウィジェットの固定長 nullの場合はフレキシブルに高さを設定します</param>
-    /// <param name="inner">並べるウィジェット</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="fixedHeight">Widget fixed length If null, set height flexibly</param>
+    /// <param name="inner">widget to arrange</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget HorizontalHolder(GUIAlignment alignment, float fixedHeight, params GUIWidget?[] inner) => HorizontalHolder(alignment, inner, fixedHeight);
 
     /// <summary>
-    /// ウィジットを指定の個数ずつ縦方向に伸ばしながら配置します。
+    /// Arranges widgets by stretching them vertically by the specified number.
     /// </summary>
     /// <param name="alignment"></param>
     /// <param name="inner"></param>
@@ -332,133 +332,133 @@ public interface GUI
     GUIWidget Arrange(GUIAlignment alignment, IEnumerable<InnerContext.Media.GUIWidget?> inner, int perLine);
 
     /// <summary>
-    /// 縦方向にウィジェットを並べます。
-    /// 呼び出しを簡素化するためのオーバーロードです。
+    /// Arrange widgets vertically.
+    /// Overload to simplify calls.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="inner">並べるウィジェット</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="inner">widget to arrange</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget VerticalHolder(GUIAlignment alignment, params GUIWidget?[] inner) => VerticalHolder(alignment, inner, null);
 
     /// <summary>
-    /// 横方向にウィジェットを並べます。
-    /// 呼び出しを簡素化するためのオーバーロードです。
+    /// Arrange widgets horizontally.
+    /// Overload to simplify calls.
     /// </summary>
-    /// <param name="alignment">ウィジェットの配置位置</param>
-    /// <param name="inner">並べるウィジェット</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="alignment">Widget placement position</param>
+    /// <param name="inner">widget to arrange</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget HorizontalHolder(GUIAlignment alignment, params GUIWidget?[] inner) => HorizontalHolder(alignment, inner, null);
     
     /// <summary>
-    /// 余白を表すウィジェットです。見た目を整えるために使用します。
+    /// A widget that represents margins. Used to improve appearance.
     /// </summary>
-    /// <param name="margin">余白の大きさ</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="margin">margin size</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget Margin(FuzzySize margin);
 
     /// <summary>
-    /// 余白を表すウィジェットです。
-    /// Marginの呼び出しを簡素化するための冗長なメソッドです。
+    /// A widget that represents margins.
+    /// Redundant method to simplify calling Margin.
     /// </summary>
-    /// <param name="margin">縦方向の余白</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="margin">vertical margin</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget VerticalMargin(float margin) => Margin(new(null, margin));
 
     /// <summary>
-    /// 余白を表すウィジェットです。
-    /// Marginの呼び出しを簡素化するための冗長なメソッドです。
+    /// A widget that represents margins.
+    /// Redundant method to simplify calling Margin.
     /// </summary>
-    /// <param name="margin">横方向の余白</param>
-    /// <returns>生成されたウィジェット定義</returns>
+    /// <param name="margin">horizontal margin</param>
+    /// <returns>Generated widget definition</returns>
     GUIWidget HorizontalMargin(float margin) => Margin(new(margin, null));
 
 
     /// <summary>
-    /// プレイヤーを表示するウィジェットです。
+    /// A widget that displays players.
     /// </summary>
     /// <param name="player"></param>
-    /// <returns>生成されたウィジット定義</returns>
+    /// <returns>Generated widget definition</returns>
     //GUIWidget PlayerDisplay(Game.Player player);
 
     /// <summary>
-    /// プレイヤーアイコンを表示するウィジェットです。
+    /// A widget that displays a player icon.
     /// </summary>
-    /// <param name="playerId">プレイヤーのID NoSの場合、色IDと同一</param>
-    /// <returns>生成されたウィジット定義</returns>
+    /// <param name="playerId">Player ID For NoS, same as color ID</param>
+    /// <returns>Generated widget definition</returns>
 
     //GUIWidget PlayerIcon(byte playerId);
 
     /// <summary>
-    /// 拡大・縮小するウィジットです。
+    /// This is a widget that scales up and down.
     /// </summary>
-    /// <param name="scale">拡大率</param>
-    /// <returns>生成されたウィジット定義</returns>
+    /// <param name="scale">Magnification rate</param>
+    /// <returns>Generated widget definition</returns>
     //GUIWidget Scaler(float scale);
 
     /// <summary>
-    /// フォントを取得します。
+    /// Get the font.
     /// </summary>
-    /// <param name="font">フォントの識別子</param>
-    /// <returns>フォント</returns>
+    /// <param name="font">font identifier</param>
+    /// <returns>font</returns>
     Text.Font GetFont(Text.FontAsset font);
 
     /// <summary>
-    /// パラメータからテキスト属性を取得します。
-    /// GenerateAttributeメソッドで同等のテキスト属性を生成することもできますが、このメソッドから取得できるテキスト属性はキャッシュされており、メモリを過剰に逼迫しません。
+    /// Get text attributes from parameters.
+    /// You can also generate an equivalent text attribute with the GenerateAttribute method, but the text attributes you get from this method are cached and do not overly strain memory.
     /// </summary>
-    /// <param name="attribute">属性のパラメータ</param>
-    /// <returns>テキスト属性</returns>
+    /// <param name="attribute">Attribute parameters</param>
+    /// <returns>text attributes</returns>
     Text.TextAttribute GetAttribute(Text.AttributeParams attribute);
 
     /// <summary>
-    /// 識別子からテキスト属性を取得します。
-    /// Nebulaで用いられているテキスト属性をそのまま借用できます。
-    /// GenerateAttributeメソッドで同等のテキスト属性を生成することもできますが、このメソッドから取得できるテキスト属性はキャッシュされており、メモリを過剰に逼迫しません。
+    /// Get text attributes from an identifier.
+    /// You can directly borrow the text attributes used in Nebula.
+    /// You can also generate an equivalent text attribute with the GenerateAttribute method, but the text attributes you get from this method are cached and do not overly strain memory.
     /// </summary>
-    /// <param name="attribute">属性の識別子</param>
-    /// <returns>テキスト属性</returns>
+    /// <param name="attribute">attribute identifier</param>
+    /// <returns>text attributes</returns>
     Text.TextAttribute GetAttribute(Text.AttributeAsset attribute);
 
     /// <summary>
-    /// テキスト属性を生成します。
-    /// 同じ属性を何度も生成すると非効率的です。テキスト属性は不変ですので、再利用できるテキスト属性は積極的に再利用を心がけてください。
+    /// Generate text attributes.
+    /// Generating the same attributes over and over again is inefficient. Text attributes are immutable, so be sure to actively reuse text attributes that can be reused.
     /// </summary>
-    /// <param name="attribute">属性のパラメータ</param>
-    /// <param name="color">テキスト色</param>
-    /// <param name="fontSize">フォントサイズ</param>
-    /// <param name="size">文字列の占有する大きさの上限</param>
+    /// <param name="attribute">Attribute parameters</param>
+    /// <param name="color">text color</param>
+    /// <param name="fontSize">font size</param>
+    /// <param name="size">Upper limit of size occupied by string</param>
     /// <returns></returns>
     Text.TextAttribute GenerateAttribute(Text.AttributeParams attribute, Color color, FontSize fontSize, Size size);
 
     /// <summary>
-    /// 色付き翻訳テキストコンポーネントを生成します。
-    /// 呼び出しを簡素化するための冗長なメソッドです。
+    /// Generates a colored translated text component.
+    /// Redundant method to simplify calls.
     /// </summary>
-    /// <param name="color">テキスト色</param>
-    /// <param name="transrationKey">翻訳キー</param>
-    /// <returns>テキストコンポーネント</returns>
+    /// <param name="color">text color</param>
+    /// <param name="transrationKey">translation key</param>
+    /// <returns>text component</returns>
     TextComponent TextComponent(InnerContext.Compat.Color color, string transrationKey);
 
     /// <summary>
-    /// 生文字列のテキストコンポーネントを生成します。
+    /// Generates a raw string text component.
     /// </summary>
-    /// <param name="rawText">表すテキスト</param>
-    /// <returns>テキストコンポーネント</returns>
+    /// <param name="rawText">text to represent</param>
+    /// <returns>text component</returns>
     TextComponent RawTextComponent(string rawText);
 
     /// <summary>
-    /// 翻訳テキストのコンポーネントを生成します。
+    /// Generates translated text components.
     /// </summary>
-    /// <param name="translationKey">翻訳キー</param>
+    /// <param name="translationKey">translation key</param>
     /// <returns></returns>
     TextComponent LocalizedTextComponent(string translationKey);
 
     /// <summary>
-    /// 色付きテキストのコンポーネントを生成します。
+    /// Generates a colored text component.
     /// </summary>
-    /// <param name="color">テキスト色</param>
-    /// <param name="component">テキストコンポーネント</param>
-    /// <returns>色付きのテキストコンポーネント</returns>
+    /// <param name="color">text color</param>
+    /// <param name="component">text component</param>
+    /// <returns>colored text component</returns>
     TextComponent ColorTextComponent(InnerContext.Compat.Color color, TextComponent component);
 
     TextComponent SizedTextComponent(float size, TextComponent component);
@@ -476,14 +476,14 @@ public interface GUI
 
 
     /// <summary>
-    /// 船内の位置に張り付いたオーバーレイを表示します。
+    /// Displays an overlay stuck to the location inside the ship.
     /// </summary>
     /// <param name="widget"></param>
     /// <param name="duration"></param>
     /// <param name="stuckPosition"></param>
     void ShowStickerOverlay(GUIWidget widget, float duration, InnerContext.Compat.Vector2 stuckPosition);
     /// <summary>
-    /// 船内の位置に張り付いたオーバーレイを表示します。
+    /// Displays an overlay stuck to the location inside the ship.
     /// </summary>
     /// <param name="widget"></param>
     /// <param name="stuckPosition"></param>
@@ -492,17 +492,17 @@ public interface GUI
     void ShowStickerOverlay(GUIWidget widget, InnerContext.Compat.Vector2 stuckPosition, Func<bool> isFinallyDead, Func<bool> predicate);
 
     /// <summary>
-    /// オーバーレイを表示します。
+    /// Show overlay.
     /// </summary>
     /// <param name="widget"></param>
     /// <param name="clickable"></param>
     void ShowOverlay(GUIWidget widget, GUIClickable? clickable = null);
     /// <summary>
-    /// オーバーレイを隠します。
+    /// Hide the overlay.
     /// </summary>
     void HideOverlay();
     /// <summary>
-    /// 指定のGUIClickableと紐づけられたオーバーレイが表示中の場合、隠します。
+    /// If the overlay associated with the specified GUIClickable is currently displayed, it will be hidden.
     /// </summary>
     /// <param name="clickable"></param>
     void HideOverlayIf(GUIClickable? clickable);

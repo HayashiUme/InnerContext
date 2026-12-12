@@ -1,7 +1,7 @@
 namespace InnerContext.Media;
 
 /// <summary>
-/// 画像メディアを表します。
+/// Represents image media.
 /// </summary>
 public interface Image : IManageableAsset
 {
@@ -9,7 +9,7 @@ public interface Image : IManageableAsset
 }
 
 /// <summary>
-/// 複数の画像メディアを表します。
+/// Represents multiple image media.
 /// </summary>
 public interface MultiImage : IManageableAsset
 {

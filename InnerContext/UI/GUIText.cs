@@ -20,7 +20,7 @@ public class NoSGUIText : AbstractGUIWidget
     public (Action action, bool reopenOverlay)? OnClickText { get; init; } = null;
 
     /// <summary>
-    /// NoSGUITextにオーバーレイ表示やクリック操作を委任する場合はtrueにしてください。
+    /// Set to true if you want to delegate overlay display and click operations to NoSGUIText.
     /// </summary>
     virtual protected bool AllowGenerateCollider => true;
     public Action<TextMeshPro>? PostBuilder = null;

@@ -146,7 +146,7 @@ public class MetaWidgetOld : IMetaWidgetOld, IMetaParallelPlacableOld
         return this;
     }
 
-    //linesを-1にすると全部を並べる
+    //Setting lines to -1 lines up everything
     public MetaWidgetOld Append<T>(IEnumerable<T> enumerable,Func<T, IMetaParallelPlacableOld> converter,int perLine,int lines,int page,float height,bool fixedHeight = false, AlignmentOption alignment = AlignmentOption.Center)
     {
         int skip = lines > 0 ? page * lines : 0;
@@ -695,7 +695,7 @@ public class MetaWidgetOld : IMetaWidgetOld, IMetaParallelPlacableOld
         public static float TryGetDistHistory(string tag) => distDic.TryGetValue(tag, out var val) ? val : 0f;
         public static Action GetDistHistoryUpdater(Func<float> y, string tag) => () => UpdateDistHistory(tag, y.Invoke());
 
-        //ビュー内のコンテンツが後から変更できる
+        //Content within the view can be changed later
         public class InnerScreen
         {
             public bool IsValid => screen;
@@ -707,7 +707,7 @@ public class MetaWidgetOld : IMetaWidgetOld, IMetaParallelPlacableOld
             private Collider2D scrollerCollider;
             public void SetWidget(IMetaWidgetOld? widget)
             {
-                //子を削除
+                //delete child
                 screen.ForEachChild((Il2CppSystem.Action<GameObject>)((obj) => GameObject.Destroy(obj)));
 
                 float height = widget?.Generate(screen, new VVector2(-innerSize.x / 2f, innerSize.y / 2f), innerSize) ?? 0f;
@@ -719,7 +719,7 @@ public class MetaWidgetOld : IMetaWidgetOld, IMetaParallelPlacableOld
 
             public void SetStaticWidget(IMetaParallelPlacableOld? widget)
             {
-                //子を削除
+                //delete child
                 screen.ForEachChild((Il2CppSystem.Action<GameObject>)((obj) => GameObject.Destroy(obj)));
 
                 widget?.Generate(screen, new(0f, 0f), out _);
@@ -1262,8 +1262,8 @@ public class MetaScreen : MonoBehaviour, GUIScreen
     }
 
     /// <summary>
-    /// 枠線および不透明な黒い領域を持たない透明ウィンドウを生成します。
-    /// このウィンドウはほかのウィンドウと同様に順番に整列します。
+    /// Generates a transparent window with no borders and no opaque black areas.
+    /// This window is arranged sequentially like any other window.
     /// </summary>
     /// <param name="size"></param>
     /// <param name="parent"></param>
@@ -1356,7 +1356,7 @@ public class MetaScreen : MonoBehaviour, GUIScreen
     /// </summary>
     /// <param name="widgetGenerator"></param>
     /// <param name="index"></param>
-    /// <param name="range">minを含み、maxを含まないページ範囲</param>
+    /// <param name="range">Page range that includes min and excludes max</param>
     /// <param name="size"></param>
     /// <param name="parent"></param>
     /// <param name="localPos"></param>
@@ -1446,7 +1446,7 @@ public class MetaScreen : MonoBehaviour, GUIScreen
         SetBackImage(image);
     }
 
-    //既存のコンテンツを削除せずに背景画像を追加します。
+    //Add a background image without removing existing content.
     public void SetBackImage(Image? image, float brightness = 0.25f)
     {
         SetBackImage(image, brightness, 0.6f, new Vector3(border.x, -border.y) * 0.27f, new Vector2(border.x * 0.974f + 0.45f, border.y * 0.96f + 0.35f), 1f);

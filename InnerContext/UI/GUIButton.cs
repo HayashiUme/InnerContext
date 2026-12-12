@@ -123,10 +123,10 @@ public class GUISpinButton : AbstractGUIWidget
     public float TextMargin { get; init; } = 0.26f;
     
     /// <summary>
-    /// 値の増減ボタンです。
+    /// Buttons to increase/decrease the value.
     /// </summary>
     /// <param name="alignment"></param>
-    /// <param name="onClick">値が大きくなるときtrueが渡されるコールバック</param>
+    /// <param name="onClick">Callback that is passed true when the value increases</param>
     public GUISpinButton(GUIAlignment alignment, Action<bool> onClick) : base(alignment)
     {
         OnClick = onClick;

@@ -129,7 +129,7 @@ public class MouseOverPopup : MonoBehaviour
         VVector3 pos = ScreenToPopupPoint(Input.mousePosition, LayerExpansion.GetUILayer());
         transform.position = pos - anchorPoint;
 
-        //範囲外にはみ出た表示の是正
+        //Correcting indications that are out of scope
         {
             VVector2 lower = ScreenToPopupPoint(new(10f, 10f), LayerExpansion.GetUILayer());
             VVector2 upper = ScreenToPopupPoint(new(Screen.width - 10f, Screen.height - 10f), LayerExpansion.GetUILayer());
@@ -252,7 +252,7 @@ public class MouseOverPopup : MonoBehaviour
         VVector3 pos = ScreenToPopupPoint(screenPos.AsUnityVector3(), LayerExpansion.GetUILayer());
         transform.position = pos - anchorPoint.AsVector3();
 
-        //範囲外にはみ出た表示の是正
+        //Correcting indications that are out of scope
         {
             var lower = ScreenToPopupPoint(new(10f, 10f), LayerExpansion.GetUILayer());
             var upper = ScreenToPopupPoint(new(width - 10f, height - 10f), LayerExpansion.GetUILayer());

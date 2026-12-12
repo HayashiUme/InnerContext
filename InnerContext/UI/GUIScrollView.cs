@@ -15,7 +15,7 @@ namespace InnerContext.UI;
 
 public class GUIScrollView : AbstractGUIWidget
 {
-    //スクローラの位置を記憶する
+    //Remember scroller position
     private static Dictionary<string, float> distDic = new();
     public static void RemoveDistHistory(string tag) => distDic.Remove(tag);
     public static void UpdateDistHistory(string tag, float y) => distDic[tag] = y;
@@ -160,8 +160,8 @@ public class GUIScrollView : AbstractGUIWidget
 
 
 /// <summary>
-/// スクロール位置を調整するスクリプト。
-/// 特定のウィジェットの表示位置を追跡するために使用する。
+/// Script to adjust scroll position.
+/// Used to track the display position of a particular widget.
 /// </summary>
 internal class ScrollViewInitializer
 {
@@ -210,15 +210,15 @@ internal class ScrollViewInitializer
                 var ideal_scroll_y = info.ViewRange > size.Height ? -target_y : -target_y - (size.Height - info.ViewRange) / 2f;
                 var final_scroll_y = scroller.ContentYBounds.Clamp(ideal_scroll_y);
 
-                //スクロール実行ここから
+                //Scroll from here
                 scroller.velocity = UnityEngine.Vector2.zero;
                 InnerContext.Compat.Vector3 localPosition = scroller.Inner.transform.localPosition;
                 localPosition.y = final_scroll_y;
                 info.InnerParent.localPosition = localPosition;
                 scroller.UpdateScrollBars();
-                //スクロール実行ここまで
+                //Scroll to here
 
-                //強調表示ここから
+                //Highlight from here
                 var effectPos = info.InnerParent.InverseTransformPoint(targetObject.transform.GetPositionFast());
                 effectPos.z = 0.08f;
                 var effectRenderer = UnityHelper.CreateSpriteRenderer("TargetObj", info.InnerParent, effectPos);
@@ -233,7 +233,7 @@ internal class ScrollViewInitializer
                 });
 
                 if (effectRenderer.AsBoolFast()) GameObject.Destroy(effectRenderer.gameObject);
-                //強調表示ここまで
+                //Highlight up to here
 
                 yield break;
             }
@@ -242,7 +242,7 @@ internal class ScrollViewInitializer
     }
 
     /// <summary>
-    /// 指定の大きさのGameObjectをScrollViewの表示範囲内に収めます。表示範囲より大きい場合は、上端か下端のいずれかが表示範囲内に収まります。
+    /// Fits a GameObject of the specified size within the display range of ScrollView. If it is larger than the display range, either the top or bottom edge will fit within the display range.
     /// </summary>
     /// <param name="targetObject"></param>
     /// <param name="size"></param>

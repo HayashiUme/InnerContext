@@ -128,7 +128,7 @@ public struct Vector2
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static float Dot(Vector2 a, Vector2 b) => a.x * b.x + a.y * b.y;
 
-    // 2D cross product の z 成分
+    // z component of 2D cross product
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
 
@@ -230,7 +230,7 @@ public struct Vector2
         );
     }
 
-    // Unity.Vector2.Perpendicular と同じ向き: (-y, x)
+    // Same orientation as Unity.Vector2.Perpendicular: (-y, x)
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Vector2 Perpendicular(Vector2 v) => new(-v.y, v.x);
 

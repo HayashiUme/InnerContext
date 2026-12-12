@@ -162,9 +162,9 @@ public static class GraphicsHelper
     }
 
     /// <summary>
-    /// 上下左右で異なる幅の枠を持つ9分割スプライトを生成します。Sliced/Tiled描画で使用します。
+    /// Generates a 9-split sprite with frames of different widths on the top, bottom, left and right. Used in Sliced/Tiled drawing.
     /// </summary>
-    /// <param name="border">枠のピクセル数 (左, 下, 右, 上)</param>
+    /// <param name="border">Number of pixels in frame (left, bottom, right, top)</param>
     public static Sprite ToSlicedSprite(this Texture2D texture, Vector2 pivot, float pixelsPerUnit, Vector4 border)
     {
         return Sprite.CreateSprite(texture, new Rect(0, 0, texture.width, texture.height), pivot, pixelsPerUnit, 0, SpriteMeshType.FullRect, border, false, new(0L));
@@ -481,7 +481,7 @@ public class SpriteLoader : Image
     }
 
     /// <summary>
-    /// スプライトをFullRectで生成します。Tiled描画に使うスプライトはFullRectである必要があります。
+    /// Generate sprites with FullRect. The sprite used for Tiled drawing must be FullRect.
     /// </summary>
     public SpriteLoader SetFullRect()
     {
@@ -513,15 +513,15 @@ public class ResourceExpandableSpriteLoader : Image
     Texture2D texture = null!;
     string address;
     float pixelsPerUnit;
-    //端のピクセル数 (左, 下, 右, 上)
+    //Number of pixels at the edge (left, bottom, right, top)
     Vector4 border;
     Vector2 pivot = new(0.5f, 0.5f);
     public ResourceExpandableSpriteLoader(string address, float pixelsPerUnit,int xSidePixels,int ySidePixels) : this(address, pixelsPerUnit, new Vector4(xSidePixels, ySidePixels, xSidePixels, ySidePixels)) { }
 
     /// <summary>
-    /// 上下左右で異なる幅の枠を持つ9分割スプライトを読み込みます。
+    /// Load a 9-split sprite with frames of different widths on the top, bottom, left and right.
     /// </summary>
-    /// <param name="border">枠のピクセル数 (左, 下, 右, 上)</param>
+    /// <param name="border">Number of pixels in frame (left, bottom, right, top)</param>
     private readonly Assembly? sourceAssembly;
     public ResourceExpandableSpriteLoader(string address, float pixelsPerUnit, Vector4 border, Assembly? sourceAssembly = null)
     {
@@ -613,7 +613,7 @@ public class DividedSpriteLoader : InnerContext.Media.MultiImage, Image, IDivide
     }
 
     /// <summary>
-    /// スプライトをFullRectで生成します。Tiled描画に使うスプライトはFullRectである必要があります。
+    /// Generate sprites with FullRect. The sprite used for Tiled drawing must be FullRect.
     /// </summary>
     public DividedSpriteLoader SetFullRect()
     {

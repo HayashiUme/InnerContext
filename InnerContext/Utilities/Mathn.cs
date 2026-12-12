@@ -10,9 +10,9 @@ namespace InnerContext.Utilities;
 public static class Mathn
 {
     /// <summary>
-    /// 確率で真偽値を返します。
+    /// Returns a truth value with probability.
     /// </summary>
-    /// <param name="prob">0から1までの確率</param>
+    /// <param name="prob">Probability from 0 to 1</param>
     /// <returns></returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool Prob(float prob) => System.Random.Shared.NextSingle() < prob;

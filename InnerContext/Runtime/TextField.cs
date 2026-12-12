@@ -81,7 +81,7 @@ public class TextField : MonoBehaviour
     public Predicate<char>? InputPredicate;
     public Action<string>? UpdateAction;
     public Action<string>? LostFocusAction;
-    //trueを返すとフォーカスを失います。
+    //Returning true will cause the focus to be lost.
     public Predicate<string>? EnterAction;
 
     static private TextField? validField = null;
@@ -139,7 +139,7 @@ public class TextField : MonoBehaviour
             cursor += input.Length;
         }
 
-        //改行文字を制限
+        //limit newline characters
         var strings = myInput.Split('\r');
         myInput = "";
         for(int i = 0; i < strings.Length; i++)
@@ -236,10 +236,10 @@ public class TextField : MonoBehaviour
         return myText.textInfo.characterInfo[index].lineNumber;
     }
 
-    //改行文字を含むindex
+    //index containing newline characters
     private float GetCursorX(int index)
     {
-        //最初あるいは直前の文字と行が違う場合
+        //If the first or previous character and line are different
         if (index <= 0 || (index < myText.textInfo.characterInfo.Count && myText.textInfo.characterInfo[index - 1].lineNumber != myText.textInfo.characterInfo[index].lineNumber))
             return myText.rectTransform.rect.min.x;
         else return myText.textInfo.characterInfo[index - 1].xAdvance;
@@ -519,7 +519,7 @@ public class TextField : MonoBehaviour
     }
 
     public bool IsValid => validField == this && validField;
-    //有効になっても操作できない時間
+    //Time when operation is not possible even after activation
     private float lockedTime = 0f;
     private bool dirtyFlag;
 }

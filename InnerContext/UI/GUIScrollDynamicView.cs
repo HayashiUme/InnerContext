@@ -23,16 +23,16 @@ namespace InnerContext.UI;
 public class GUIScrollDynamicInnerContent
 {
     /// <summary>
-    /// GUIウィジット
+    /// GUI widget
     /// </summary>
     public GUIWidgetSupplier? Widget { get; private init; }
 
     /// <summary>
-    /// アラインメント。Left, Center, Rightのみ有効。
+    /// alignment. Valid only for Left, Center, and Right.
     /// </summary>
     public GUIAlignment Alignment { get; private init; }
     /// <summary>
-    /// この要素のために確保する幅。
+    /// Width to reserve for this element.
     /// </summary>
     public float Height { get; private init; }
 
@@ -75,7 +75,7 @@ public class NoSGUIScrollDynamicViewer : MonoBehaviour
     }
 
     /// <summary>
-    /// 必要に応じてコンテンツを更新します。
+    /// Update the content as necessary.
     /// </summary>
     void CheckAndUpdateContents()
     {
@@ -83,17 +83,17 @@ public class NoSGUIScrollDynamicViewer : MonoBehaviour
     }
 
     /// <summary>
-    /// コンテンツを更新します。範囲外のコンテンツを削除し、範囲内のコンテンツを表示します。
+    /// Update content. Remove content that is out of range and display content that is in range.
     /// </summary>
     void UpdateContents()
     {
         float hSum = 0f;
 
-        //表示範囲の上端
+        //Top of display range
         float currentDiffUpper = scroller.Inner.transform.localPosition.y - scroller.ContentYBounds.min;
-        //表示範囲の下端
+        //bottom of display range
         float currentDiffLower = currentDiffUpper + scrollViewSize.Height;
-        //上端、下端を0.5だけ拡張
+        //Extend the top and bottom edges by 0.5
         currentDiffUpper -= 0.5f;
         currentDiffLower += 0.5f;
 
@@ -173,11 +173,11 @@ public class GUIScrollDynamicView : AbstractGUIWidget
         var scroller = VanillaAsset.GenerateScroller(Size, view.transform, new UnityEngine.Vector2(Size.x / 2 - 0.15f, 0f), inner.transform, new FloatRange(0, Size.y), Size.y);
         var hitBox = scroller.GetComponent<Collider2D>();
 
-        //中身を生成 ここから
+        //Generate contents from here
         var innerHeightSum = widgets.Sum(w => w.Height);
         scroller.SetBounds(new FloatRange(0, Math.Max(0f, innerHeightSum - Size.y)), null);
         scroller.Inner.gameObject.AddComponent<NoSGUIScrollDynamicViewer>().SetUp(widgets, scroller, hitBox, new(innerSize));
-        //中身を生成 ここまで
+        //Generate the contents so far
 
 
         if (ScrollerTag != null)
